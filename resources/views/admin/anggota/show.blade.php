@@ -1,71 +1,173 @@
+
 {{-- resources/views/admin/anggota/show.blade.php --}}
 @extends('layouts.admin')
 
 @section('title', 'Detail Anggota - Admin FPCI UNEJ')
 @section('page-title', 'Detail Anggota')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/anggota.css') }}">
+@endpush
+
 @section('content')
-<div class="admin-card">
-    <div class="admin-card-header">
-        <h4><i class="bi bi-person-badge me-2"></i> Detail Anggota</h4>
-        <a href="{{ route('admin.anggota.index') }}" class="btn btn-secondary btn-sm">
-            <i class="bi bi-arrow-left me-1"></i> Kembali
+
+@php
+    $user = $anggota->user;
+    $nama = optional($user)->nama ?? '-';
+    $username = optional($user)->username ?? '-';
+    $email = optional($user)->email ?? '-';
+    $tanggalDaftar = optional($user)->tanggal_daftar;
+@endphp
+
+<div class="admin-card member-detail-card">
+
+    {{-- Header --}}
+    <div class="admin-card-header member-detail-header">
+        <div class="member-header-title">
+            <i class="bi bi-person-badge"></i>
+            <h4>Informasi Anggota</h4>
+        </div>
+
+        <a href="{{ route('admin.anggota.index') }}" class="member-back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Kembali
         </a>
     </div>
-    
-    <div class="row">
-        <div class="col-md-4 text-center">
-            @if($anggota->foto)
-                <img src="{{ asset($anggota->foto) }}" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
-            @else
-                <div class="rounded-circle bg-secondary mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px;">
-                    <i class="bi bi-person fs-1 text-white"></i>
+
+    {{-- Content --}}
+    <div class="member-detail-body">
+        <div class="row g-4">
+
+            {{-- Profile --}}
+            <div class="col-lg-4">
+                <div class="member-profile-card">
+
+                    <div class="member-avatar-wrapper">
+                        @if($anggota->foto)
+                            <img
+                                src="{{ asset($anggota->foto) }}"
+                                alt="Foto {{ $nama }}"
+                                class="member-avatar"
+                            >
+                        @else
+                            <div class="member-avatar-placeholder">
+                                <i class="bi bi-person"></i>
+                            </div>
+                        @endif
+                    </div>
+
+                    <h3 class="member-profile-name">{{ $nama }}</h3>
+
+                    <p class="member-profile-position">
+                        {{ $anggota->jabatan ?? 'Anggota' }}
+                    </p>
+
+                    <div class="member-profile-meta">
+                        <span>
+                            <i class="bi bi-diagram-3"></i>
+                            {{ $anggota->divisi->nama_divisi ?? 'Belum ada divisi' }}
+                        </span>
+
+                        <span>
+                            <i class="bi bi-calendar3"></i>
+                            Periode {{ $anggota->periode ?? '-' }}
+                        </span>
+                    </div>
+
+                    @if($anggota->link)
+                        <a href="{{ $anggota->link }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="member-instagram-btn">
+                            <i class="bi bi-instagram"></i>
+                            Instagram
+                            <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
+                    @endif
+
                 </div>
-            @endif
-            
-            @if($anggota->link)
-                <a href="{{ $anggota->link }}" target="_blank" class="btn btn-primary btn-sm">
-                    <i class="bi bi-instagram"></i> Instagram
-                </a>
-            @endif
-        </div>
-        
-        <div class="col-md-8">
-            <table class="table table-bordered">
-                <tr>
-                    <th width="30%">No Urut</th>
-                    <td>{{ $anggota->no_urut }}</td>
-                </tr>
-                <tr>
-                    <th>Nama Lengkap</th>
-                    <td>{{ $anggota->user->nama }}</td>
-                </tr>
-                <tr>
-                    <th>Username</th>
-                    <td>{{ $anggota->user->username }}</td>
-                </tr>
-                <tr>
-                    <th>Email</th>
-                    <td>{{ $anggota->user->email }}</td>
-                </tr>
-                <tr>
-                    <th>Divisi</th>
-                    <td>{{ $anggota->divisi->nama_divisi ?? '-' }}</td>
-                </tr>
-                <tr>
-                    <th>Jabatan</th>
-                    <td>{{ $anggota->jabatan }}</td>
-                </tr>
-                <tr>
-                    <th>Periode</th>
-                    <td>{{ $anggota->periode }}</td>
-                </tr>
-                <tr>
-                    <th>Tanggal Bergabung</th>
-                    <td>{{ \Carbon\Carbon::parse($anggota->user->tanggal_daftar)->format('d F Y') }}</td>
-                </tr>
-            </table>
+            </div>
+
+            {{-- Detail Information --}}
+            <div class="col-lg-8">
+                <div class="member-information-card">
+
+                    <div class="member-section-heading">
+                        <div>
+                            <h5>Data Anggota</h5>
+                            <p>Informasi lengkap anggota FPCI UNEJ</p>
+                        </div>
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+
+                    <div class="member-information-list">
+
+                        <div class="member-info-row">
+                            <div class="member-info-label">No Urut</div>
+                            <div class="member-info-value">
+                                {{ $anggota->no_urut ?? '-' }}
+                            </div>
+                        </div>
+
+                        <div class="member-info-row">
+                            <div class="member-info-label">Nama Lengkap</div>
+                            <div class="member-info-value">
+                                {{ $nama }}
+                            </div>
+                        </div>
+
+                        <div class="member-info-row">
+                            <div class="member-info-label">Username</div>
+                            <div class="member-info-value">
+                                {{ $username }}
+                            </div>
+                        </div>
+
+                        <div class="member-info-row">
+                            <div class="member-info-label">Email</div>
+                            <div class="member-info-value">
+                                {{ $email }}
+                            </div>
+                        </div>
+
+                        <div class="member-info-row">
+                            <div class="member-info-label">Divisi</div>
+                            <div class="member-info-value">
+                                {{ $anggota->divisi->nama_divisi ?? '-' }}
+                            </div>
+                        </div>
+
+                        <div class="member-info-row">
+                            <div class="member-info-label">Jabatan</div>
+                            <div class="member-info-value">
+                                {{ $anggota->jabatan ?? '-' }}
+                            </div>
+                        </div>
+
+                        <div class="member-info-row">
+                            <div class="member-info-label">Periode</div>
+                            <div class="member-info-value">
+                                {{ $anggota->periode ?? '-' }}
+                            </div>
+                        </div>
+
+                        <div class="member-info-row">
+                            <div class="member-info-label">Tanggal Bergabung</div>
+                            <div class="member-info-value">
+                                @if($tanggalDaftar)
+                                    {{ \Carbon\Carbon::parse($tanggalDaftar)->translatedFormat('d F Y') }}
+                                @else
+                                    -
+                                @endif
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </div>
+
 @endsection

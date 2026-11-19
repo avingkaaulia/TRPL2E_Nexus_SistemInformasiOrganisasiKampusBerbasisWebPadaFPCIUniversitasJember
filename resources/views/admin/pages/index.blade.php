@@ -3,6 +3,9 @@
 
 @section('title', 'Kelola Halaman - Admin FPCI UNEJ')
 @section('page-title', 'Kelola Halaman (Pages)')
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/halaman.css') }}">
+@endpush
 
 @section('content')
 @if(session('success'))
@@ -17,22 +20,37 @@
     <div class="admin-card-header">
         <h4><i class="bi bi-funnel me-2"></i> Filter Halaman</h4>
     </div>
-    <form method="GET" action="{{ route('admin.pages.list') }}" class="row g-3">
-        <div class="col-md-6">
-            <input type="text" name="search" class="form-control" placeholder="Cari judul halaman..." value="{{ request('search') }}">
+
+    <form method="GET"
+          action="{{ route('admin.pages.list') }}"
+          class="row g-3 pages-filter-form">
+
+        <div class="col-md-4">
+            <input type="text"
+                   name="search"
+                   class="form-control"
+                   placeholder="Cari judul halaman..."
+                   value="{{ request('search') }}">
         </div>
+
         <div class="col-md-4">
             <select name="status" class="form-select">
                 <option value="">Semua Status</option>
-                <option value="publish" {{ request('status') == 'publish' ? 'selected' : '' }}>Publish</option>
-                <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+                <option value="publish" {{ request('status') == 'publish' ? 'selected' : '' }}>
+                    Publish
+                </option>
+                <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>
+                    Draft
+                </option>
             </select>
         </div>
-        <div class="col-md-2">
+
+        <div class="col-md-4">
             <button type="submit" class="btn btn-primary w-100">
                 <i class="bi bi-search me-1"></i> Filter
             </button>
         </div>
+
     </form>
 </div>
 

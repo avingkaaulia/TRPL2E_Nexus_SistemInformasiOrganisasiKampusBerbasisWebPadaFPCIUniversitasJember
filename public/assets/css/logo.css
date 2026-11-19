@@ -1,0 +1,331 @@
+
+/* =====================================
+   KELOLA LOGO WEBSITE
+===================================== */
+
+.logo-page {
+    width: 100%;
+    color: #293326;
+}
+
+/* CARD */
+
+.logo-card,
+.website-preview-card {
+    background: #fff;
+    border: 1px solid #edf0e9;
+    border-radius: 15px;
+    padding: 22px !important;
+    box-shadow: 0 4px 15px rgba(31, 45, 32, .045);
+    height: 100%;
+}
+
+.logo-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 19px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.logo-heading-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #eef2e8;
+    color: #5c6844;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.logo-card-header h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: #293326;
+}
+
+.logo-card-header p {
+    font-size: 12px;
+    color: #929b90;
+    margin: 0;
+}
+
+/* AREA LOGO */
+
+.logo-display {
+    min-height: 155px;
+    background: #f7f8f6;
+    border: 1px solid #f0f2ed;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    margin-bottom: 23px;
+}
+
+.preview-caption {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #929b90;
+}
+
+.logo-preview {
+    max-width: 180px;
+    max-height: 85px;
+    object-fit: contain;
+}
+
+.favicon-display {
+    min-height: 155px;
+}
+
+.favicon-preview {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    padding: 7px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.logo-placeholder {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #929b90;
+    font-size: 12px;
+}
+
+.logo-placeholder i {
+    font-size: 28px;
+}
+
+/* FORM */
+
+.logo-form-group {
+    margin-bottom: 18px;
+}
+
+.logo-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #465044;
+    margin-bottom: 9px;
+}
+
+.logo-form-group .form-control {
+    min-height: 43px;
+    border: 1px solid #dfe5dc;
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.logo-form-group .form-control:focus {
+    border-color: #7b8963;
+    box-shadow: 0 0 0 3px rgba(92,104,68,.10);
+}
+
+.logo-form-group small {
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: #929b90;
+    line-height: 1.6;
+}
+
+/* PREVIEW UPLOAD */
+
+.upload-preview {
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    margin-bottom: 17px;
+    border: 1px dashed #b7c1a9;
+    background: #f8faf6;
+    border-radius: 10px;
+    font-size: 12px;
+    color: #5c6844;
+    font-weight: 600;
+}
+
+.upload-preview img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+/* TOMBOL */
+
+.logo-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-logo-primary,
+.btn-logo-secondary {
+    min-height: 43px;
+    padding: 10px 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+    cursor: pointer;
+}
+
+.btn-logo-primary {
+    background: #5c6844;
+    color: #fff;
+    border: 1px solid #5c6844;
+}
+
+.btn-logo-primary:hover {
+    background: #465236;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-logo-secondary {
+    background: #f7f8f6;
+    color: #56604e;
+    border: 1px solid #e4e8e0;
+}
+
+.btn-logo-secondary:hover {
+    background: #edf1e8;
+    color: #465236;
+}
+
+/* PREVIEW WEBSITE */
+
+.website-preview-card {
+    margin-top: 22px;
+    height: auto;
+}
+
+.website-preview-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #465044;
+    margin-bottom: 10px;
+}
+
+.website-preview-label i {
+    color: #5c6844;
+    margin-right: 5px;
+}
+
+.website-preview {
+    min-height: 125px;
+    padding: 20px;
+    border: 1px solid #edf0e9;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #f7f8f6;
+}
+
+.logo-navbar-preview {
+    max-width: 90px;
+    max-height: 55px;
+    object-fit: contain;
+}
+
+.logo-footer-preview {
+    max-width: 75px;
+    max-height: 50px;
+    object-fit: contain;
+}
+
+.navbar-preview > span {
+    font-size: 13px;
+    font-weight: 700;
+    color: #293326;
+}
+
+.navbar-preview .preview-menu {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 500;
+    color: #68725f;
+}
+
+.footer-preview > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.footer-preview strong {
+    font-size: 14px;
+    color: #293326;
+}
+
+.footer-preview small {
+    font-size: 10px;
+    color: #929b90;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .logo-card,
+    .website-preview-card {
+        padding: 17px !important;
+    }
+
+    .logo-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-logo-primary,
+    .btn-logo-secondary {
+        width: 100%;
+    }
+
+    .navbar-preview .preview-menu {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo-card-header h4 {
+        font-size: 14px;
+    }
+
+    .logo-display {
+        min-height: 130px;
+    }
+
+    .website-preview {
+        min-height: 105px;
+        padding: 14px;
+    }
+}

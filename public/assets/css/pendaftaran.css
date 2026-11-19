@@ -886,3 +886,1524 @@ textarea.form-control {
 .btn-cancel {
     transition: all 0.3s ease;
 }
+
+/* ==========================================
+   MENU TAMBAHAN PENDAFTARAN
+========================================== */
+
+.pendaftaran-menu-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.pendaftaran-menu-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    border-radius: 9px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.pendaftaran-menu-actions .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .pendaftaran-menu-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* HP */
+@media (max-width: 400px) {
+    .pendaftaran-menu-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   KONFIGURASI PENDAFTARAN
+   ADMIN FPCI UNEJ
+========================================== */
+
+.config-page {
+    width: 100%;
+}
+
+.config-card {
+    padding: 26px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #edf0ed;
+    box-shadow: 0 4px 18px rgba(31, 45, 35, 0.045);
+}
+
+/* HEADER */
+
+.config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e9ede8;
+}
+
+.config-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.config-heading-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #eef1e9;
+    color: #5c6844;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.config-heading h4 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #263126;
+    margin: 0 0 5px;
+}
+
+.config-heading p {
+    font-size: 13px;
+    color: #899187;
+    margin: 0;
+}
+
+.config-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border-radius: 9px;
+    background: #f0f2ed;
+    color: #526044;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.config-back-button:hover {
+    background: #5c6844;
+    color: #ffffff;
+}
+
+/* ALERT INFORMASI */
+
+.config-info {
+    display: flex;
+    gap: 15px;
+    padding: 19px 21px;
+    background: #f1f5ee;
+    border: 1px solid #dfe8d8;
+    border-radius: 12px;
+    margin-bottom: 28px;
+}
+
+.config-info-icon {
+    font-size: 21px;
+    color: #5c6844;
+    flex-shrink: 0;
+}
+
+.config-info h6 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #455638;
+    margin: 0 0 7px;
+}
+
+.config-info p {
+    color: #68765f;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.config-info ul {
+    padding-left: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.config-info li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #596b50;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.config-info li i {
+    color: #6b8a52;
+}
+
+/* SECTION */
+
+.config-section {
+    padding: 23px 0;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.config-section-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.config-section-title > i {
+    color: #5c6844;
+    font-size: 20px;
+    margin-top: 2px;
+}
+
+.config-section-title h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #303b30;
+    margin: 0 0 5px;
+}
+
+.config-section-title p {
+    font-size: 12px;
+    color: #929a90;
+    margin: 0;
+}
+
+/* STATUS BOX */
+
+.config-status-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 20px;
+    border: 1px solid #e6eae3;
+    border-radius: 12px;
+    background: #fafbf9;
+}
+
+.config-status-description {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.config-status-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    background: #e9eee2;
+    color: #5c6844;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 19px;
+}
+
+.config-status-description strong {
+    display: block;
+    color: #34402f;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.config-status-description small {
+    display: block;
+    color: #899187;
+    font-size: 12px;
+}
+
+.config-switch {
+    padding-left: 0;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.config-switch .form-check-input {
+    width: 48px;
+    height: 25px;
+    margin: 0;
+    cursor: pointer;
+    background-color: #d4d9d1;
+    border-color: #d4d9d1;
+    box-shadow: none;
+}
+
+.config-switch .form-check-input:checked {
+    background-color: #5c6844;
+    border-color: #5c6844;
+}
+
+.config-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 12px;
+    color: #9a7840;
+    font-size: 12px;
+}
+
+/* TEXTAREA */
+
+.config-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #485344;
+    margin-bottom: 9px;
+}
+
+.config-textarea {
+    width: 100%;
+    min-height: 130px;
+    padding: 14px 16px;
+    border: 1px solid #dfe5da;
+    border-radius: 11px;
+    background: #fcfdfb;
+    color: #354033;
+    font-size: 13px;
+    line-height: 1.7;
+    resize: vertical;
+    transition: 0.2s ease;
+    box-shadow: none;
+}
+
+.config-textarea:focus {
+    border-color: #788765;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(92, 104, 68, 0.10);
+    outline: none;
+}
+
+.config-textarea::placeholder {
+    color: #b0b7ad;
+}
+
+.config-helper {
+    display: block;
+    margin-top: 9px;
+    color: #929a90;
+    font-size: 11px;
+}
+
+.config-helper i {
+    color: #84936f;
+    margin-right: 4px;
+}
+
+/* FOOTER */
+
+.config-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 23px;
+}
+
+.config-footer-note {
+    color: #929a90;
+    font-size: 12px;
+}
+
+.config-footer-note i {
+    color: #71835c;
+    margin-right: 5px;
+}
+
+.config-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #5c6844;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.config-save-button:hover {
+    background: #465335;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(92, 104, 68, 0.18);
+}
+
+/* ALERT */
+
+.config-alert {
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .config-card {
+        padding: 18px;
+    }
+
+    .config-header {
+        align-items: flex-start;
+    }
+
+    .config-heading h4 {
+        font-size: 16px;
+    }
+
+    .config-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .config-save-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .config-header {
+        flex-direction: column;
+    }
+
+    .config-back-button {
+        width: 100%;
+    }
+
+    .config-info {
+        padding: 15px;
+    }
+
+    .config-status-box {
+        align-items: flex-start;
+    }
+
+    .config-status-description {
+        align-items: flex-start;
+    }
+
+    .config-status-description small {
+        line-height: 1.5;
+    }
+}
+
+
+/* =====================================
+   HALAMAN KELOLA PERIODE PENDAFTARAN
+===================================== */
+
+.periode-page {
+    width: 100%;
+    color: #263126;
+}
+
+/* STATUS PENDAFTARAN */
+
+.periode-status {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    border: 1px solid transparent;
+}
+
+.status-open {
+    background: #edf7ef;
+    border-color: #d2ead7;
+    color: #27643c;
+}
+
+.status-closed {
+    background: #fff7e5;
+    border-color: #f4e4b6;
+    color: #856315;
+}
+
+.status-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255,255,255,.75);
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.status-content { flex: 1; }
+
+.status-content h5 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.status-content p {
+    margin: 0;
+    font-size: 13px;
+    opacity: .85;
+}
+
+.status-label {
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.75);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+
+/* TOMBOL NAVIGASI */
+
+.periode-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.periode-actions .periode-btn {
+    width: 230px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-width: 230px !important;
+    flex: 0 0 230px !important;
+    padding: 0 15px !important;
+    margin: 0 !important;
+    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.periode-actions .btn-back {
+    background: #eef0f2;
+    color: #424c55;
+}
+
+.periode-actions .btn-config {
+    background: #5c6844;
+    color: white;
+}
+
+.periode-actions .btn-back:hover {
+    background: #dfe3e6;
+    color: #263126;
+}
+
+.periode-actions .btn-config:hover {
+    background: #465236;
+    color: white;
+}
+
+
+/* CARD UTAMA */
+
+.periode-card {
+    height: 100%;
+    padding: 22px !important;
+    border: 1px solid #edf0ed;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(31,45,32,.045);
+}
+
+.periode-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.periode-heading-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: #eef2e8;
+    color: #5c6844;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.periode-card-header h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: #273126;
+}
+
+.periode-card-header p {
+    font-size: 12px;
+    color: #929b90;
+    margin: 0;
+}
+
+.periode-total {
+    margin-left: auto;
+    padding: 7px 12px;
+    background: #eef2e8;
+    color: #5c6844;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* FORM */
+
+.periode-form-body .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #465044;
+    margin-bottom: 8px;
+}
+
+.periode-form-body .form-label span {
+    color: #dc6262;
+}
+
+.periode-form-body .form-control {
+    min-height: 43px;
+    border: 1px solid #dfe5dc;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 13px;
+    box-shadow: none;
+    transition: .2s ease;
+}
+
+.periode-form-body textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.periode-form-body .form-control:focus {
+    border-color: #7b8963;
+    box-shadow: 0 0 0 3px rgba(92,104,68,.10);
+}
+
+/* PERINGATAN */
+
+.periode-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border-radius: 10px;
+    background: #fff6df;
+    color: #80611c;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.periode-warning i {
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* TOMBOL SIMPAN */
+
+.btn-save-periode {
+    width: 100%;
+    border: none;
+    border-radius: 9px;
+    background: #5c6844;
+    color: white;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    transition: .2s ease;
+}
+
+.btn-save-periode:hover {
+    background: #465236;
+    transform: translateY(-1px);
+}
+
+/* TABEL */
+
+.periode-table {
+    width: 100%;
+    margin: 0;
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+.periode-table thead th {
+    background: #f8faf7;
+    color: #64705d;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 14px 10px;
+    border-bottom: 1px solid #e9ede7;
+    white-space: nowrap;
+}
+
+.periode-table tbody td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #f0f2ef;
+    color: #4b5548;
+}
+
+.periode-table tbody tr:hover {
+    background: #fafbf8;
+}
+
+.periode-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.periode-id {
+    color: #929b90 !important;
+    font-weight: 600;
+}
+
+.periode-table strong {
+    color: #303b2e;
+    font-weight: 700;
+}
+
+.periode-date {
+    line-height: 1.7;
+    white-space: nowrap;
+}
+
+.periode-date span {
+    display: block;
+    font-size: 10px;
+    color: #9aa397;
+}
+
+/* KUOTA */
+
+.quota-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f0f2ed;
+    color: #5c6844;
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-weight: 700;
+}
+
+/* STATUS BADGE */
+
+.periode-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-active {
+    background: #e2f4e7;
+    color: #268047;
+}
+
+.badge-inactive {
+    background: #fce9e9;
+    color: #bd4d4d;
+}
+
+/* DROPDOWN AKSI TIGA TITIK */
+
+.periode-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.periode-action-toggle {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 10px;
+    background: #f3f4f3;
+    color: #45513b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.periode-action-toggle:hover,
+.periode-action-toggle[aria-expanded="true"] {
+    background: #e6eadf;
+    color: #5c6844;
+}
+
+.periode-action-menu {
+    min-width: 175px;
+    padding: 7px;
+    border: 1px solid #edf0eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(0,0,0,.10);
+    z-index: 1055;
+}
+
+.periode-action-menu .dropdown-item {
+    padding: 10px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.periode-action-menu .dropdown-item:hover {
+    background: #f2f4ef;
+}
+
+.periode-action-menu .dropdown-item.text-danger:hover {
+    background: #fff0f0;
+}
+
+.periode-action-menu .dropdown-divider {
+    margin: 5px 0;
+}
+
+/* ICON KOSONG */
+
+.empty-icon {
+    font-size: 38px;
+    color: #b8c0b2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .periode-card {
+        margin-bottom: 5px;
+    }
+
+    .periode-actions .periode-btn {
+        max-width: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .periode-status {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .status-label {
+        margin-left: 58px;
+    }
+
+    .periode-actions {
+        flex-direction: column;
+    }
+
+    .periode-btn {
+        width: 100%;
+        max-width: none;
+    }
+
+    .periode-card {
+        padding: 16px !important;
+    }
+
+    .periode-card-header h4 {
+        font-size: 14px;
+    }
+
+    .periode-total {
+        font-size: 10px;
+    }
+
+    .periode-table {
+        min-width: 700px;
+    }
+}
+
+
+/* FORM FIELDS */
+
+.form-fields-page { color: #303b2e; }
+
+.form-fields-navigation { margin-bottom: 16px; }
+
+.field-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 230px;
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 9px;
+    background: #687780;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.field-back-btn:hover { background: #505f67; color: white; }
+
+/* CARD */
+
+.field-form-card, .field-table-card {
+    height: 100%;
+    padding: 22px !important;
+    border: 1px solid #edf0ed;
+    border-radius: 15px;
+    background: white;
+    box-shadow: 0 4px 16px rgba(31,45,32,.045);
+}
+
+.field-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.field-heading-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #eef2e8;
+    color: #5c6844;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.field-card-header h4 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.field-card-header p {
+    margin: 0;
+    color: #929b90;
+    font-size: 11px;
+}
+
+.field-total {
+    margin-left: auto;
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #eef2e8;
+    color: #5c6844;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* FORM */
+
+.field-form-body label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #465044;
+}
+
+.field-form-body label span { color: #dc6262; }
+
+.field-form-body .form-control,
+.field-form-body .form-select {
+    min-height: 43px;
+    border: 1px solid #dfe5dc;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.field-form-body .form-control:focus,
+.field-form-body .form-select:focus {
+    border-color: #7b8963;
+    box-shadow: 0 0 0 3px rgba(92,104,68,.10);
+}
+
+.field-form-body small {
+    display: block;
+    margin-top: 5px;
+    color: #929b90;
+    font-size: 11px;
+}
+
+.field-form-body .form-check-label {
+    font-weight: 500;
+}
+
+.field-save-btn {
+    width: 100%;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 9px;
+    background: #5c6844;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field-save-btn:hover { background: #465236; }
+
+/* TABEL */
+
+.field-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.field-table th {
+    padding: 13px 10px;
+    background: #f8faf7;
+    color: #64705d;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #e9ede7;
+}
+
+.field-table td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #f0f2ef;
+    color: #4b5548;
+}
+
+.field-table tbody tr:hover { background: #fafbf8; }
+
+.field-table strong { color: #303b2e; }
+
+.field-id { color: #929b90 !important; }
+
+.field-type {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f0f2ed;
+    color: #5c6844;
+    font-size: 11px;
+}
+
+.field-badge {
+    display: inline-flex;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.field-yes, .field-active {
+    background: #e2f4e7;
+    color: #268047;
+}
+
+.field-no, .field-inactive {
+    background: #fce9e9;
+    color: #bd4d4d;
+}
+
+/* TOMBOL AKSI TITIK TIGA */
+
+.field-action-toggle {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 9px;
+    background: #f3f4f3;
+    color: #45513b;
+    font-size: 18px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.field-action-toggle:hover,
+.field-action-toggle[aria-expanded="true"] {
+    background: #e6eadf;
+    color: #5c6844;
+}
+
+.field-action-menu {
+    min-width: 155px;
+    padding: 7px;
+    border: 1px solid #edf0eb;
+    border-radius: 11px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.10);
+}
+
+.field-action-menu .dropdown-item {
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.field-action-menu .dropdown-item:hover {
+    background: #f2f4ef;
+}
+
+.field-action-menu .dropdown-item.text-danger:hover {
+    background: #fff0f0;
+}
+
+/* KOSONG */
+
+.field-empty {
+    padding: 45px !important;
+    text-align: center;
+    color: #929b90 !important;
+}
+
+.field-empty i {
+    font-size: 35px;
+}
+
+.field-empty p { margin: 8px 0 0; }
+
+/* MODAL */
+
+.field-edit-modal {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.field-edit-modal .modal-header {
+    background: #f8faf7;
+}
+
+.field-edit-modal .modal-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.field-edit-modal .form-control,
+.field-edit-modal .form-select {
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .field-form-card { margin-bottom: 5px; }
+}
+
+@media (max-width: 576px) {
+    .field-form-card, .field-table-card {
+        padding: 16px !important;
+    }
+
+    .field-back-btn {
+        width: 100%;
+    }
+
+    .field-card-header h4 {
+        font-size: 14px;
+    }
+}
+
+
+/* =================================
+   KELOLA JENIS BERKAS
+================================= */
+
+.jenis-berkas-page {
+    color: #263126;
+}
+
+/* NAVIGASI */
+
+.jenis-berkas-navigation {
+    margin-bottom: 18px;
+}
+
+.jenis-btn-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 20px;
+    background: #6c7980;
+    color: #fff;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.jenis-btn-back:hover {
+    background: #56636a;
+    color: #fff;
+}
+
+/* CARD */
+
+.jenis-form-card,
+.jenis-table-card {
+    height: 100%;
+    padding: 20px !important;
+    border-radius: 15px;
+    background: #fff;
+    border: 1px solid #edf0ed;
+    box-shadow: 0 4px 15px rgba(31,45,32,.04);
+}
+
+.jenis-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e9ede7;
+}
+
+.jenis-card-header h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.jenis-card-header h4 i {
+    color: #5c6844;
+}
+
+/* FORM */
+
+.jenis-form-body .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #465044;
+    margin-bottom: 8px;
+}
+
+.jenis-form-body .form-label span {
+    color: #dc6262;
+}
+
+.jenis-form-body .form-control,
+.jenis-form-body .form-select {
+    min-height: 44px;
+    border: 1px solid #dfe5dc;
+    border-radius: 9px;
+    padding: 10px 13px;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+.jenis-form-body .form-control:focus,
+.jenis-form-body .form-select:focus {
+    border-color: #7b8963;
+    box-shadow: 0 0 0 3px rgba(92,104,68,.10);
+}
+
+.jenis-form-body .form-check {
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
+
+.jenis-form-body .form-check-label {
+    font-size: 13px;
+}
+
+.jenis-form-body .text-muted {
+    font-size: 11px;
+}
+
+/* TOMBOL SIMPAN */
+
+.jenis-btn-save {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px;
+    background: #5c6844;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.jenis-btn-save:hover {
+    background: #465236;
+}
+
+/* JUMLAH JENIS */
+
+.jenis-total {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: #eef2e8;
+    color: #5c6844;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* TABEL */
+
+.jenis-table {
+    width: 100%;
+    min-width: 570px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.jenis-table thead th {
+    padding: 13px 10px;
+    background: #f8faf7;
+    color: #64705d;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #e9ede7;
+}
+
+.jenis-table tbody td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #f0f2ef;
+}
+
+.jenis-table tbody tr:hover {
+    background: #fafbf8;
+}
+
+.jenis-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.jenis-id {
+    color: #929b90;
+    font-weight: 600;
+}
+
+.jenis-table strong {
+    color: #303b2e;
+    font-weight: 600;
+}
+
+/* BADGE WAJIB */
+
+.jenis-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.jenis-required {
+    background: #e2f4e7;
+    color: #268047;
+}
+
+.jenis-optional {
+    background: #f1f2f0;
+    color: #777f74;
+}
+
+/* FORMAT */
+
+.jenis-format {
+    color: #66705f;
+    font-size: 12px;
+}
+
+/* TOMBOL AKSI DROPDOWN */
+
+.jenis-action-dropdown {
+    display: inline-block;
+}
+
+.jenis-btn-action {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 9px;
+    background: #f2f3f2;
+    color: #526044;
+    font-size: 18px;
+    transition: .2s;
+}
+
+.jenis-btn-action:hover,
+.jenis-btn-action[aria-expanded="true"] {
+    background: #e5e9df;
+}
+
+.jenis-dropdown-menu {
+    min-width: 155px;
+    padding: 7px;
+    border: 1px solid #edf0ed;
+    border-radius: 11px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.10);
+}
+
+.jenis-dropdown-menu .dropdown-item {
+    padding: 9px 11px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.jenis-dropdown-menu .dropdown-item:hover {
+    background: #f4f6f1;
+}
+
+.jenis-empty-icon {
+    font-size: 38px;
+    color: #b8c0b2;
+}
+
+/* MODAL */
+
+.jenis-berkas-page ~ .modal .modal-content {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.jenis-berkas-page ~ .modal .modal-header {
+    border-bottom: 1px solid #edf0ed;
+}
+
+.jenis-berkas-page ~ .modal .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .jenis-form-card {
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 576px) {
+    .jenis-form-card,
+    .jenis-table-card {
+        padding: 15px !important;
+    }
+
+    .jenis-card-header h4 {
+        font-size: 14px;
+    }
+
+    .jenis-btn-back {
+        width: 100%;
+    }
+}
+
+/* Filter Pendaftaran */
+.registration-filter-form .form-control,
+.registration-filter-form .form-select {
+    height: 48px;
+}
+
+.registration-filter-btn {
+    width: 140px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+/* Tampilan mobile */
+@media (max-width: 767px) {
+    .registration-filter-btn {
+        width: 100%;
+    }
+}
+

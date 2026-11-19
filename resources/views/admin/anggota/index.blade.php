@@ -3,6 +3,9 @@
 
 @section('title', 'Kelola Anggota - Admin FPCI UNEJ')
 @section('page-title', 'Kelola Anggota')
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/anggota.css') }}">
+@endpush
 
 @section('content')
 @if(session('success'))
@@ -19,58 +22,106 @@
 </div>
 @endif
 
-<!-- 🔥 KONVERSI PENDAFTAR YANG DITERIMA DAN BELUM ADA DI USERS -->
+
+{{-- KONVERSI PENDAFTAR KE ANGGOTA --}}
 @if($pendaftaranDiterima->count() > 0)
-<div class="admin-card mb-4">
-    <div class="admin-card-header">
-        <h4><i class="bi bi-arrow-repeat me-2"></i> Konversi Pendaftar ke Anggota</h4>
+
+<div class="admin-card mb-4 conversion-card">
+
+    <div class="admin-card-header conversion-header">
+        <div class="conversion-title">
+            <div class="conversion-icon">
+                <i class="bi bi-arrow-repeat"></i>
+            </div>
+
+            <div>
+                <h4>Konversi Pendaftar ke Anggota</h4>
+                <p>Kelola pendaftar yang telah diterima</p>
+            </div>
+        </div>
+
+        <span class="conversion-total">
+            {{ $pendaftaranDiterima->count() }} Pendaftar
+        </span>
     </div>
-    <div class="alert alert-info">
-        <i class="bi bi-info-circle me-2"></i>
-        Berikut adalah pendaftar yang sudah DITERIMA dan siap dikonversi menjadi anggota.
+
+    <div class="conversion-info">
+        <i class="bi bi-info-circle-fill"></i>
+        <span>
+            Berikut adalah pendaftar yang sudah diterima dan siap dikonversi menjadi anggota.
+        </span>
     </div>
+
     <div class="table-responsive">
-        <table class="admin-table">
+        <table class="admin-table conversion-table">
+
             <thead>
                 <tr>
                     <th>Nama</th>
                     <th>Email</th>
                     <th>Jurusan</th>
                     <th>Tanggal Daftar</th>
-                    <th>Aksi</th>
+                    <th class="text-center">Aksi</th>
                 </tr>
             </thead>
+
             <tbody>
                 @foreach($pendaftaranDiterima as $p)
                 <tr>
-                    <td class="td-title">{{ $p->nama }}</td>
-                    <td>{{ $p->email }}</td>
-                    <td>{{ $p->jurusan ?? '-' }}</td>
-                    <td class="td-date">
-                        <div class="date-human">{{ \Carbon\Carbon::parse($p->tanggal_daftar)->diffForHumans() }}</div>
-                        <div class="date-full">{{ \Carbon\Carbon::parse($p->tanggal_daftar)->format('d/m/Y H:i') }}</div>
+                    <td class="td-title">
+                        {{ $p->nama }}
                     </td>
-                    <td>
-                        <form action="{{ route('admin.anggota.convert', $p->id_pendaftaran) }}" method="POST" class="d-inline">
+
+                    <td>{{ $p->email }}</td>
+
+                    <td>{{ $p->jurusan ?? '-' }}</td>
+
+                    <td class="td-date">
+                        <div class="date-human">
+                            {{ \Carbon\Carbon::parse($p->tanggal_daftar)->diffForHumans() }}
+                        </div>
+
+                        <div class="date-full">
+                            {{ \Carbon\Carbon::parse($p->tanggal_daftar)->format('d/m/Y H:i') }}
+                        </div>
+                    </td>
+
+                    <td class="text-center">
+                        <form action="{{ route('admin.anggota.convert', $p->id_pendaftaran) }}"
+                              method="POST"
+                              class="d-inline">
                             @csrf
-                            <button type="submit" class="btn btn-success btn-sm" 
+
+                            <button type="submit"
+                                    class="btn-convert-member"
                                     onclick="return confirm('Konversi {{ $p->nama }} menjadi anggota?')">
-                                <i class="bi bi-check-circle me-1"></i> Konversi ke Anggota
+
+                                <i class="bi bi-check-circle"></i>
+                                Konversi ke Anggota
                             </button>
                         </form>
                     </td>
                 </tr>
                 @endforeach
             </tbody>
+
         </table>
     </div>
+
 </div>
+
 @else
-<div class="alert alert-secondary mb-4">
-    <i class="bi bi-info-circle me-2"></i>
-    Tidak ada pendaftar yang siap dikonversi. Pastikan ada pendaftar dengan status "Diterima".
+
+<div class="conversion-empty">
+    <i class="bi bi-info-circle"></i>
+    <span>
+        Tidak ada pendaftar yang siap dikonversi.
+        Pastikan ada pendaftar dengan status "Diterima".
+    </span>
 </div>
+
 @endif
+
 
 <!-- Filter -->
 <div class="admin-card mb-4">

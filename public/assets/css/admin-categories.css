@@ -654,3 +654,585 @@
         font-size: 24px;
     }
 }
+/* ============================================================
+   PENYESUAIAN TAMPILAN KATEGORI
+   ============================================================ */
+
+.category-page-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.btn-category-toggle,
+.btn-category-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 9px;
+    background: #5C6844;
+    color: #fff;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.btn-category-toggle:hover,
+.btn-category-save:hover {
+    background: #4b5737;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.category-create-panel[hidden] {
+    display: none !important;
+}
+
+.category-create-panel {
+    margin-bottom: 20px;
+}
+
+.category-create-panel .admin-card-header,
+.category-list-card .admin-card-header,
+.category-hierarchy-card .admin-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.category-total {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 20px;
+    padding: 5px 10px;
+    background: #f0f1ed;
+    color: #59604f;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.category-table th {
+    white-space: nowrap;
+}
+
+.category-id {
+    color: #555b52;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.category-name-cell strong {
+    color: #1c150f;
+}
+
+.category-indent {
+    display: inline-block;
+    margin-left: 12px;
+    margin-right: 5px;
+    color: #8b9086;
+}
+
+.badge-parent {
+    display: inline-block;
+    background: #f1f2ef;
+    color: #62685e;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.category-plain-count,
+.category-post-count {
+    color: #656b62;
+    font-size: 12px;
+}
+
+.category-post-count {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+.category-post-count strong {
+    color: #30362d;
+    font-weight: 600;
+}
+
+.category-empty-icon {
+    color: #c6c9c2;
+    font-size: 36px;
+}
+
+/* Struktur hierarki: kategori utama juga dapat diedit */
+.tree-root {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.tree-root-main {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tree-root-main > i {
+    flex: 0 0 auto;
+    color: #78845f;
+}
+
+.tree-root-main > strong {
+    margin-right: 4px;
+}
+
+.tree-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: #f0f1ed;
+    color: #666c62;
+    font-size: 10px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.tree-count strong {
+    margin-left: 3px;
+    color: #3f463a;
+    font-weight: 700;
+}
+
+.tree-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #f1f2ef;
+    color: #58634a;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.tree-edit-btn:hover {
+    background: #5C6844;
+    color: #fff;
+}
+
+/* Badge pada subkategori dibuat netral, bukan warna-warni */
+.tree-child .badge,
+.tree-child .badge-sub,
+.tree-child .badge-post,
+.tree-child .badge-total {
+    background: #f0f1ed !important;
+    color: #60665c !important;
+    border: 0;
+    font-weight: 500;
+}
+
+.category-tree-empty {
+    padding: 28px 15px;
+    text-align: center;
+    color: #858b80;
+}
+
+.category-tree-empty i {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 30px;
+    color: #c4c8bf;
+}
+
+.category-tree-empty p {
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .category-page-actions {
+        justify-content: stretch;
+    }
+
+    .btn-category-toggle {
+        width: 100%;
+    }
+
+    .category-create-panel .row {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .category-create-panel .row > [class*="col-"] {
+        width: 100%;
+    }
+
+    .tree-root {
+        align-items: flex-start;
+    }
+
+    .tree-root-main {
+        gap: 6px;
+    }
+
+    .tree-count {
+        font-size: 9px;
+        padding: 3px 6px;
+    }
+
+    .tree-edit-btn {
+        padding: 7px 8px;
+    }
+
+    .tree-edit-btn span {
+        display: none;
+    }
+}
+
+
+/* ============================================================
+   HALAMAN TAMBAH KATEGORI TERPISAH
+   ============================================================ */
+.category-page-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 18px;
+}
+
+.btn-category-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid #5C6844;
+    border-radius: 9px;
+    background: #5C6844;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.btn-category-add:hover {
+    background: #4a5637;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(92, 104, 68, .18);
+}
+
+.category-form-page {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.category-form-page .form-card {
+    border: 1px solid #eceee9;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(28, 21, 15, .06);
+}
+
+.category-form-page .form-card-head {
+    padding: 18px 24px;
+    background: #fff;
+    color: #1C150F;
+    border-bottom: 1px solid #eceee9;
+}
+
+.category-form-page .form-card-head h6 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.category-form-page .form-card-head i {
+    color: #5C6844;
+}
+
+.category-form-page .form-card-body {
+    padding: 26px 24px;
+}
+
+.category-form-page .form-label {
+    margin-bottom: 8px;
+    color: #1C150F;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-form-page .form-control,
+.category-form-page .form-select {
+    min-height: 45px;
+    border: 1px solid #dedfd9;
+    border-radius: 9px;
+    color: #1C150F;
+    box-shadow: none;
+}
+
+.category-form-page .form-control:focus,
+.category-form-page .form-select:focus {
+    border-color: #5C6844;
+    box-shadow: 0 0 0 3px rgba(92, 104, 68, .12);
+}
+
+.category-form-page .text-muted {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+.category-form-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 4px 0 24px;
+    padding: 14px 16px;
+    border: 1px solid #e4e9dd;
+    border-radius: 10px;
+    background: #f6f8f3;
+    color: #4b563b;
+    font-size: 13px;
+}
+
+.category-form-note > i {
+    margin-top: 1px;
+    font-size: 17px;
+}
+
+.category-form-note p {
+    margin-top: 3px;
+    color: #68715e;
+}
+
+.category-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #eceee9;
+}
+
+.category-form-actions .btn-save,
+.category-form-actions .btn-category-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 20px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.category-form-actions .btn-save {
+    background: #5C6844;
+    color: #fff;
+}
+
+.category-form-actions .btn-save:hover {
+    background: #4a5637;
+}
+
+.category-form-actions .btn-save:disabled {
+    cursor: wait;
+    opacity: .75;
+}
+
+.category-form-actions .btn-category-back {
+    border: 1px solid #dedfd9;
+    background: #f7f7f5;
+    color: #343a40;
+}
+
+.category-form-actions .btn-category-back:hover {
+    background: #eeefeb;
+    color: #1C150F;
+}
+
+@media (max-width: 576px) {
+    .category-page-actions {
+        justify-content: stretch;
+    }
+
+    .btn-category-add {
+        width: 100%;
+    }
+
+    .category-form-page .form-card-body {
+        padding: 20px 16px;
+    }
+
+    .category-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .category-form-actions .btn-save,
+    .category-form-actions .btn-category-back {
+        width: 100%;
+    }
+}
+
+.category-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-add-category {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    background: #5c6844;
+    color: #fff;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+.btn-add-category:hover {
+    background: #465337;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 576px) {
+    .category-header-actions {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+}
+
+/* Jarak antar card kategori */
+.category-hierarchy-card {
+    margin-top: 24px !important;
+}
+
+/* Jarak bawah daftar kategori */
+.category-list-card {
+    margin-bottom: 24px !important;
+}
+
+
+/* PERHATIAN */
+.category-notice {
+    background: #f4f6ef;
+    border-left: 4px solid #5c6844;
+    border-radius: 9px;
+    padding: 15px 18px;
+    margin-top: 20px;
+    margin-bottom: 22px;
+}
+
+.category-notice-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #465337;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.category-notice ul {
+    margin: 0;
+    padding-left: 27px;
+    color: #626b59;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* TOMBOL FORM */
+.category-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #eeeeea;
+}
+
+.btn-category-submit,
+.btn-category-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s ease;
+    cursor: pointer;
+}
+
+.btn-category-submit {
+    border: 1px solid #5c6844;
+    background: #5c6844;
+    color: #fff;
+}
+
+.btn-category-submit:hover {
+    background: #465337;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.btn-category-back {
+    border: 1px solid #dfe3dc;
+    background: #fff;
+    color: #566047;
+}
+
+.btn-category-back:hover {
+    background: #f1f3ed;
+    color: #465337;
+    border-color: #5c6844;
+}
+
+@media (max-width: 576px) {
+    .category-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-category-submit,
+    .btn-category-back {
+        width: 100%;
+    }
+}
+
+/* Header form edit kategori - tanpa background hijau */
+.form-card .form-card-head {
+    background: #ffffff !important;
+    color: #202020 !important;
+    border-bottom: 1px solid #eeeeee;
+    border-radius: 14px 14px 0 0;
+}
+
+.form-card .form-card-head h6 {
+    color: #202020 !important;
+    font-weight: 700;
+}
+
+.form-card .form-card-head i {
+    color: #202020 !important;
+}

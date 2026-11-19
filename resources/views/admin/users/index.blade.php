@@ -3,6 +3,9 @@
 
 @section('title', 'Kelola User - Admin FPCI UNEJ')
 @section('page-title', 'Kelola User & Role')
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/user.css') }}?v=3">
+@endpush
 
 @section('content')
 @if(session('success'))
@@ -20,29 +23,30 @@
 @endif
 
 <!-- Filter -->
-<div class="admin-card mb-4">
+<div class="admin-card mb-4 user-filter-card">
     <div class="admin-card-header">
         <h4><i class="bi bi-funnel me-2"></i> Filter User</h4>
     </div>
-    <form method="GET" action="{{ route('admin.users.index') }}" class="row g-3">
-        <div class="col-md-4">
-            <input type="text" name="search" class="form-control" placeholder="Cari nama, email, atau username..." value="{{ request('search') }}">
-        </div>
-        <div class="col-md-4">
-            <select name="role" class="form-select">
-                <option value="">Semua Role</option>
-                @foreach($roles as $role)
+
+    <form method="GET" action="{{ route('admin.users.index') }}" class="user-filter-form">
+        <input type="text"
+               name="search"
+               class="form-control filter-search"
+               placeholder="Cari nama, email, atau username..."
+               value="{{ request('search') }}">
+
+        <select name="role" class="form-select filter-role">
+            <option value="">Semua Role</option>
+            @foreach($roles as $role)
                 <option value="{{ $role->id_role }}" {{ request('role') == $role->id_role ? 'selected' : '' }}>
                     {{ $role->nama_role }}
                 </option>
-                @endforeach
-            </select>
-        </div>
-        <div class="col-md-4">
-            <button type="submit" class="btn btn-primary w-100">
-                <i class="bi bi-search me-1"></i> Filter
-            </button>
-        </div>
+            @endforeach
+        </select>
+
+        <button type="submit" class="btn filter-btn">
+            <i class="bi bi-search me-1"></i> Filter
+        </button>
     </form>
 </div>
 

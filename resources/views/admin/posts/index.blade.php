@@ -17,82 +17,107 @@
     <div class="admin-card-header">
         <h4><i class="bi bi-funnel me-2"></i> Filter Postingan</h4>
     </div>
-    <form method="GET" action="{{ route('admin.posts.index') }}" class="row g-3">
-        <div class="col-md-3">
-            <input type="text" name="search" class="form-control" placeholder="Cari judul..." value="{{ request('search') }}">
+
+    <form method="GET"
+          action="{{ route('admin.posts.index') }}"
+          class="row g-3 align-items-center">
+
+        {{-- Cari Judul --}}
+        <div class="col-md-4">
+            <input type="text" name="search" class="form-control"
+                   placeholder="Cari judul..."
+                   value="{{ request('search') }}">
         </div>
-        <div class="col-md-3">
-    <select name="category" class="form-select">
-        <option value="">Semua Kategori</option>
-        @foreach($categories as $cat)
-        <option value="{{ $cat->id_category }}" {{ request('category') == $cat->id_category ? 'selected' : '' }}>
-            {{ $cat->category_name }}
-        </option>
-        @endforeach
-    </select>
-</div>
+
+        {{-- Kategori --}}
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">Semua Kategori</option>
+                @foreach($categories as $cat)
+                    <option value="{{ $cat->id_category }}"
+                        {{ request('category') == $cat->id_category ? 'selected' : '' }}>
+                        {{ $cat->category_name }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+
+        {{-- Status --}}
         <div class="col-md-2">
             <select name="status" class="form-select">
                 <option value="">Semua Status</option>
                 @foreach($statuses as $status)
-                <option value="{{ $status }}" {{ request('status') == $status ? 'selected' : '' }}>
-                    {{ ucfirst($status) }}
-                </option>
+                    <option value="{{ $status }}"
+                        {{ request('status') == $status ? 'selected' : '' }}>
+                        {{ ucfirst($status) }}
+                    </option>
                 @endforeach
             </select>
         </div>
+
+        {{-- Tombol Filter --}}
         <div class="col-md-2">
             <button type="submit" class="btn btn-primary w-100">
                 <i class="bi bi-search me-1"></i> Filter
             </button>
         </div>
+
     </form>
 </div>
 
-<!-- Tombol Tambah Postingan (sembunyikan saat mode trash) -->
-@if(!$showTrash)
-<div class="mb-3">
-    <a href="{{ route('admin.posts.create') }}" class="btn btn-success">
-        <i class="bi bi-plus-circle me-1"></i> Tambah Postingan Baru
-    </a>
-</div>
-@endif
 
-{{-- Tab Filter Status + Trash --}}
-<div class="status-tabs mb-4">
+{{-- Tombol Tambah Postingan + Dropdown Status --}}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+    {{-- Tombol Tambah Postingan --}}
     @if(!$showTrash)
-        <a href="{{ route('admin.posts.index', array_merge(request()->except('status', 'page'), [])) }}"
-           class="status-tab {{ !request('status') ? 'active' : '' }}">
-            <i class="bi bi-grid me-1"></i> Semua
-            <span class="tab-count">{{ $statusCounts['all'] ?? 0 }}</span>
+        <a href="{{ route('admin.posts.create') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i> Tambah Postingan Baru
         </a>
-        <a href="{{ route('admin.posts.index', array_merge(request()->except('page'), ['status' => 'publish'])) }}"
-           class="status-tab status-tab-publish {{ request('status') == 'publish' ? 'active' : '' }}">
-            <i class="bi bi-check-circle me-1"></i> Publish
-            <span class="tab-count">{{ $statusCounts['publish'] ?? 0 }}</span>
-        </a>
-        <a href="{{ route('admin.posts.index', array_merge(request()->except('page'), ['status' => 'draft'])) }}"
-           class="status-tab status-tab-draft {{ request('status') == 'draft' ? 'active' : '' }}">
-            <i class="bi bi-file-earmark me-1"></i> Draft
-            <span class="tab-count">{{ $statusCounts['draft'] ?? 0 }}</span>
-        </a>
-        <a href="{{ route('admin.posts.index', array_merge(request()->except('page'), ['status' => 'pending'])) }}"
-           class="status-tab status-tab-pending {{ request('status') == 'pending' ? 'active' : '' }}">
-            <i class="bi bi-hourglass-split me-1"></i> Pending
-            <span class="tab-count">{{ $statusCounts['pending'] ?? 0 }}</span>
-        </a>
-        {{-- ← TAMBAHKAN TAB TRASH --}}
-        <a href="{{ route('admin.posts.index', ['trash' => 1]) }}"
-           class="status-tab status-tab-trash">
-            <i class="bi bi-trash me-1"></i> Trash
-            <span class="tab-count">{{ $statusCounts['trash'] ?? 0 }}</span>
-        </a>
+
+        {{-- Dropdown Status Postingan --}}
+        <div style="width: 220px;">
+            <select class="form-select"
+                    onchange="if(this.value) window.location.href=this.value">
+
+                <option value="{{ route('admin.posts.index', array_merge(request()->except('status', 'page'), [])) }}"
+                    {{ !request('status') ? 'selected' : '' }}>
+                    Semua ({{ $statusCounts['all'] ?? 0 }})
+                </option>
+
+                <option value="{{ route('admin.posts.index', array_merge(request()->except('page'), ['status' => 'publish'])) }}"
+                    {{ request('status') == 'publish' ? 'selected' : '' }}>
+                    Publish ({{ $statusCounts['publish'] ?? 0 }})
+                </option>
+
+                <option value="{{ route('admin.posts.index', array_merge(request()->except('page'), ['status' => 'draft'])) }}"
+                    {{ request('status') == 'draft' ? 'selected' : '' }}>
+                    Draft ({{ $statusCounts['draft'] ?? 0 }})
+                </option>
+
+                <option value="{{ route('admin.posts.index', array_merge(request()->except('page'), ['status' => 'pending'])) }}"
+                    {{ request('status') == 'pending' ? 'selected' : '' }}>
+                    Pending ({{ $statusCounts['pending'] ?? 0 }})
+                </option>
+
+                <option value="{{ route('admin.posts.index', ['trash' => 1]) }}">
+                    Trash ({{ $statusCounts['trash'] ?? 0 }})
+                </option>
+
+            </select>
+        </div>
+
     @else
-        <a href="{{ route('admin.posts.index') }}" class="status-tab">
+
+        {{-- Tombol Kembali ketika berada di halaman Trash --}}
+        <a href="{{ route('admin.posts.index') }}" class="btn btn-outline-secondary">
             <i class="bi bi-arrow-left me-1"></i> Kembali ke Postingan Aktif
         </a>
+
     @endif
+
 </div>
+
 
 <!-- Daftar Postingan -->
 <div class="admin-card">

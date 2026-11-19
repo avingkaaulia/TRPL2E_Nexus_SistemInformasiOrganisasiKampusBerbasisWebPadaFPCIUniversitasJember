@@ -102,24 +102,29 @@
                 <small class="text-muted">Pilih "Main Menu" untuk menu utama, atau pilih menu lain sebagai parent</small>
             </div>
             
-            <div class="alert alert-info mt-3">
-                <i class="bi bi-info-circle me-2"></i>
-                <strong>Tips:</strong>
-                <ul class="mb-0 mt-1">
-                    <li>Perubahan akan langsung tampil di navbar</li>
-                    <li>Pastikan link yang dimasukkan valid</li>
-                    <li>Menu parent tidak bisa memilih dirinya sendiri</li>
-                </ul>
-            </div>
+            <div class="menu-tips mt-3">
+    <div class="menu-tips-icon">
+        <i class="bi bi-lightbulb"></i>
+    </div>
+    <div>
+        <strong>Tips Mengedit Menu</strong>
+        <ul>
+            <li>Perubahan nama menu akan langsung tampil di navigasi website.</li>
+            <li>Pastikan link yang digunakan valid dan dapat diakses.</li>
+            <li>Menu parent tidak bisa memilih dirinya sendiri.</li>
+        </ul>
+    </div>
+</div>
 
-            <div class="d-flex gap-2 mt-3">
-                <button type="submit" class="btn-save" id="submitBtn">
-                    <i class="bi bi-save me-1"></i> Update Menu
-                </button>
-                <a href="{{ route('admin.menu.index') }}" class="btn btn-secondary">
-                    <i class="bi bi-arrow-left me-1"></i> Kembali
-                </a>
-            </div>
+            <div class="menu-form-actions mt-4">
+    <button type="submit" class="btn-menu-save" id="submitBtn">
+        <i class="bi bi-save me-1"></i> Update Menu
+    </button>
+
+    <a href="{{ route('admin.menu.index') }}" class="btn-menu-back">
+        <i class="bi bi-arrow-left me-1"></i> Kembali
+    </a>
+</div>
         </form>
     </div>
 </div>

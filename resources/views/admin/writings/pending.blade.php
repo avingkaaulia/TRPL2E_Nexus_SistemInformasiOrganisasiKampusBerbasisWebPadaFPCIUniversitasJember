@@ -4,6 +4,10 @@
 @section('title', 'Kelola Karya - Admin FPCI UNEJ')
 @section('page-title', 'Kelola Karya / Writings')
 
+@push('styles')
+<link rel="stylesheet" href="{{ asset('assets/css/writing.css') }}">
+@endpush
+
 @section('content')
 <div class="admin-card">
     <div class="admin-card-header">
@@ -29,19 +33,32 @@
     </div>
     
     <!-- Filter -->
-    <div class="filter-bar mb-4">
-        <form action="{{ route('admin.writings.pending') }}" method="GET" class="d-flex gap-3 flex-wrap align-items-center">
-            <select name="status" class="form-select" style="width: 150px;">
-                <option value="">Semua Status</option>
-                <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
-                <option value="publish" {{ request('status') == 'publish' ? 'selected' : '' }}>Published</option>
-                <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
-            </select>
-            <input type="text" name="search" class="form-control" placeholder="Cari judul..." value="{{ request('search') }}" style="width: 250px;">
-            <button type="submit" class="btn-search">Filter</button>
-            <a href="{{ route('admin.writings.pending') }}" class="btn-reset">Reset</a>
-        </form>
-    </div>
+<div class="filter-bar mb-4">
+    <form action="{{ route('admin.writings.pending') }}"
+          method="GET"
+          class="writing-filter-form">
+
+        {{-- Cari Judul --}}
+        <input type="text"
+               name="search"
+               class="form-control filter-search"
+               placeholder="Cari judul..."
+               value="{{ request('search') }}">
+
+        {{-- Semua Status --}}
+        <select name="status" class="form-select filter-status">
+            <option value="">Semua Status</option>
+            <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
+            <option value="publish" {{ request('status') == 'publish' ? 'selected' : '' }}>Published</option>
+            <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>Draft</option>
+        </select>
+
+        <button type="submit" class="btn-search">Filter</button>
+
+        <a href="{{ route('admin.writings.pending') }}" class="btn-reset">Reset</a>
+
+    </form>
+</div>
     
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -161,4 +178,4 @@
         {{ $pendingPosts->appends(request()->query())->links('vendor.pagination.custom') }}
     </div>
 </div>
-@endsection
+@endsection 

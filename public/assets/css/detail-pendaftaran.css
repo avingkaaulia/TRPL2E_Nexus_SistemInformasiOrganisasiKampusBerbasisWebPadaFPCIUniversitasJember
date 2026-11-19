@@ -1,0 +1,525 @@
+
+/* =========================================
+   DETAIL PENDAFTARAN - FPCI UNEJ
+========================================= */
+
+.registration-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* HEADER */
+
+.registration-detail-header {
+    background: #ffffff;
+    border: 1px solid #edf0ec;
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(35, 45, 30, 0.04);
+}
+
+.registration-detail-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.detail-heading-icon {
+    width: 46px;
+    height: 46px;
+    background: #eef2e9;
+    color: #5c6b47;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.registration-detail-heading h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #242a22;
+    margin: 0 0 5px;
+}
+
+.registration-detail-heading p {
+    font-size: 12px;
+    color: #899087;
+    margin: 0;
+}
+
+.detail-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    background: #f4f5f3;
+    color: #535d4c;
+    border: 1px solid #e7eae4;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.detail-back-btn:hover {
+    background: #e9eee3;
+    color: #526342;
+}
+
+/* GRID CONTENT */
+
+.registration-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* PANEL */
+
+.detail-panel {
+    background: #ffffff;
+    border: 1px solid #edf0ec;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(35, 45, 30, 0.04);
+}
+
+.detail-panel-header {
+    min-height: 65px;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #edf0ec;
+}
+
+.detail-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-panel-title > i {
+    color: #5c6b47;
+    font-size: 19px;
+}
+
+.detail-panel-title h5 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #282e26;
+    margin: 0;
+}
+
+/* STATUS */
+
+.detail-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-menunggu {
+    background: #fff3d9;
+    color: #a97820;
+}
+
+.status-diterima {
+    background: #e4f2e6;
+    color: #36804a;
+}
+
+.status-ditolak {
+    background: #fbe8e8;
+    color: #c34e4e;
+}
+
+/* INFORMASI PENDAFTAR */
+
+.detail-info-list {
+    padding: 8px 20px;
+}
+
+.detail-info-row {
+    display: grid;
+    grid-template-columns: minmax(125px, 0.8fr) minmax(0, 1.5fr);
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f1ee;
+}
+
+.detail-info-row:last-child {
+    border-bottom: none;
+}
+
+.detail-info-label {
+    color: #777f73;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.detail-info-value {
+    color: #30372d;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* UPDATE STATUS */
+
+.detail-action-panel {
+    margin: 10px 20px 20px;
+    padding: 18px;
+    background: #f8faf6;
+    border: 1px solid #e9eee3;
+    border-radius: 13px;
+}
+
+.detail-action-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.detail-action-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #eaf0e3;
+    color: #5c6b47;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.detail-action-heading h5 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #30372d;
+}
+
+.detail-action-heading p {
+    margin: 0;
+    font-size: 11px;
+    color: #899087;
+}
+
+.detail-action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.detail-action-buttons form {
+    flex: 1;
+}
+
+.detail-btn-accept,
+.detail-btn-reject {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.detail-btn-accept {
+    background: #5c6b47;
+    color: #ffffff;
+}
+
+.detail-btn-accept:hover {
+    background: #485638;
+}
+
+.detail-btn-reject {
+    background: #d96868;
+    color: #ffffff;
+}
+
+.detail-btn-reject:hover {
+    background: #c45151;
+}
+
+.detail-status-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 15px;
+    padding: 11px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.detail-status-message i {
+    font-size: 14px;
+    margin-top: 1px;
+}
+
+.detail-status-message.status-menunggu {
+    background: #fff4df;
+}
+
+.detail-status-message.status-diterima {
+    background: #e9f4e9;
+}
+
+.detail-status-message.status-ditolak {
+    background: #fbecec;
+}
+
+/* DOKUMEN */
+
+.detail-document-list {
+    padding: 10px 18px;
+}
+
+.detail-document-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f1ee;
+}
+
+.detail-document-item:last-child {
+    border-bottom: none;
+}
+
+.detail-document-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.detail-document-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: #eef2e9;
+    color: #5c6b47;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.detail-document-name {
+    min-width: 0;
+}
+
+.detail-document-name h6 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #30372d;
+    margin: 0 0 5px;
+}
+
+.document-uploaded,
+.document-missing {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.document-uploaded {
+    color: #37844d;
+}
+
+.document-missing {
+    color: #a0a39d;
+}
+
+/* DOWNLOAD */
+
+.detail-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 13px;
+    background: #eef2e9;
+    color: #596a44;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.detail-download-btn:hover {
+    background: #5c6b47;
+    color: #ffffff;
+}
+
+.detail-no-file {
+    color: #b0b4ac;
+    font-size: 13px;
+    padding-right: 12px;
+}
+
+/* EMPTY STATE */
+
+.detail-document-empty {
+    padding: 45px 15px;
+    text-align: center;
+}
+
+.detail-document-empty i {
+    font-size: 38px;
+    color: #b8c0af;
+}
+
+.detail-document-empty h6 {
+    margin: 12px 0 5px;
+    color: #51594b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.detail-document-empty p {
+    color: #999f95;
+    font-size: 11px;
+    margin: 0;
+}
+
+/* RINGKASAN BERKAS */
+
+.detail-document-summary {
+    margin: 0 18px 18px;
+    padding: 15px;
+    background: #f8faf6;
+    border: 1px solid #edf0e8;
+    border-radius: 11px;
+}
+
+.detail-document-summary > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #697362;
+}
+
+.detail-document-summary strong {
+    color: #526342;
+    font-weight: 700;
+}
+
+.detail-progress {
+    height: 7px;
+    background: #e7eadf;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.detail-progress-bar {
+    height: 100%;
+    background: #71835a;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.detail-document-summary small {
+    display: block;
+    color: #90978a;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .registration-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .registration-detail-header {
+        padding: 16px;
+        align-items: flex-start;
+    }
+
+    .registration-detail-heading h4 {
+        font-size: 15px;
+    }
+
+    .registration-detail-heading p {
+        font-size: 10px;
+    }
+
+    .detail-back-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .detail-panel-header {
+        padding: 15px;
+    }
+
+    .detail-info-list {
+        padding: 8px 15px;
+    }
+
+    .detail-info-row {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .detail-action-panel {
+        margin: 10px 15px 15px;
+        padding: 14px;
+    }
+
+    .detail-action-buttons {
+        flex-direction: column;
+    }
+
+    .detail-document-list {
+        padding: 8px 14px;
+    }
+
+    .detail-document-item {
+        align-items: flex-start;
+    }
+
+    .detail-download-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+}
