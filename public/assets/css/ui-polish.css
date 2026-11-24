@@ -1,0 +1,616 @@
+/*
+ * ui-polish.css
+ * Penyempurnaan tampilan halaman publik FPCI UNEJ.
+ * File ini hanya MENAMBAH aturan. CSS, Blade, dan PHP lama tidak diubah.
+ * Dimuat paling akhir di layouts/app.blade.php (dan layouts/auth.blade.php),
+ * jadi aturannya menang kalau bentrok. Hapus baris <link>-nya untuk kembali ke tampilan awal.
+ *
+ * Isi:
+ *  1. dasar (font & latar)   2. warna konsisten (tombol, badge, alert)
+ *  3. beranda               4. kegiatan & writings
+ *  5. contact               6. pendaftaran
+ *  7. komentar              8. login / auth
+ *  9. footer                10. HP kecil
+ */
+
+:root {
+    --pol-olive: #5C6844;
+    --pol-olive-gelap: #4A5537;
+    --pol-olive-muda: #EEF2E8;
+    --pol-krem: #F5F2E8;
+    --pol-krem-tua: #E8E4D9;
+    --pol-latar: #F7F5EE;
+    --pol-teal: #67898C;
+    --pol-tinta: #1C150F;
+    --pol-abu: #6B665E;
+    --pol-merah: #B5473A;
+    --pol-bayangan: 0 6px 22px rgba(28, 21, 15, 0.08);
+    --pol-bayangan-hover: 0 14px 32px rgba(28, 21, 15, 0.14);
+}
+
+/* ---------- 1. dasar ---------- */
+/* Bootstrap dimuat setelah style.css sehingga font Poppins dan latar body tertimpa; dikembalikan di sini */
+body {
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--pol-latar);
+    color: var(--pol-tinta);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: inherit;
+    letter-spacing: -0.01em;
+}
+
+a {
+    text-underline-offset: 3px;
+}
+
+main {
+    min-width: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ---------- 2. warna konsisten ---------- */
+/* alert-info didefinisikan di 4 file CSS dengan warna berbeda-beda; disatukan */
+body .alert-info {
+    background: var(--pol-olive-muda);
+    border: 1px solid rgba(92, 104, 68, 0.35);
+    border-left: 4px solid var(--pol-olive);
+    color: var(--pol-tinta);
+    border-radius: 12px;
+}
+
+body .alert-warning {
+    background: #FBF3DC;
+    border: 1px solid #EBD9A0;
+    border-left: 4px solid #C9A227;
+    color: #6B5410;
+    border-radius: 12px;
+}
+
+body .alert-success {
+    border-radius: 12px;
+}
+
+body .alert-danger {
+    border-radius: 12px;
+}
+
+/* tombol aksi di halaman kegiatan */
+body .btn-event {
+    background: var(--pol-olive);
+    color: #fff;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body .btn-event:hover {
+    background: var(--pol-olive-gelap);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(74, 85, 55, 0.3);
+}
+
+body .event-badge.reguler {
+    background: var(--pol-teal);
+}
+
+body .event-badge.unggulan {
+    background: #B8892B;
+}
+
+body .status-badge.sedang-direncanakan {
+    background: #B8892B;
+}
+
+body .status-badge.sedang-berlangsung {
+    background: var(--pol-teal);
+}
+
+body .status-badge.selesai {
+    background: var(--pol-olive);
+}
+
+body .status-card.planned {
+    border-top-color: #B8892B;
+}
+
+body .status-card.ongoing {
+    border-top-color: var(--pol-teal);
+}
+
+body .status-card.completed {
+    border-top-color: var(--pol-olive);
+}
+
+/* tombol Batal tidak lagi merah menyala; tetap jelas sebagai aksi sekunder */
+body .btn-cancel {
+    background: #fff;
+    color: var(--pol-merah);
+    border: 2px solid rgba(181, 71, 58, 0.45);
+}
+
+body .btn-cancel:hover {
+    background: var(--pol-merah);
+    color: #fff;
+    border-color: var(--pol-merah);
+}
+
+/* ---------- 3. beranda ---------- */
+/* gradien tipis di bawah foto slider agar teks keterangan selalu terbaca */
+.carousel-item {
+    position: relative;
+}
+
+.carousel-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(20, 15, 10, 0.62) 0%, rgba(20, 15, 10, 0.15) 55%, rgba(20, 15, 10, 0) 100%);
+    pointer-events: none;
+}
+
+.carousel-caption {
+    z-index: 2;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.carousel-indicators {
+    z-index: 3;
+}
+
+/* kartu "latest" selalu memenuhi kolomnya dan sama tinggi */
+.home-latest-grid > .d-flex > a {
+    display: flex;
+    width: 100%;
+}
+
+.home-latest-grid .card-custom {
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--pol-bayangan);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-latest-grid .card-custom:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--pol-bayangan-hover);
+}
+
+.home-latest-grid .card-custom h6 {
+    line-height: 1.45;
+}
+
+/* kartu About */
+.about-card {
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.about-card .btn-outline-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 26px;
+    border: 2px solid var(--pol-olive);
+    border-radius: 999px;
+    color: var(--pol-olive);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.about-card .btn-outline-main:hover {
+    background: var(--pol-olive);
+    color: #fff;
+}
+
+/* kotak "urgent": foto seragam dan rapi */
+.urgent-box {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--pol-bayangan);
+    height: calc(100% - 24px);
+    margin-bottom: 24px;
+}
+
+.urgent-box img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* ajakan mendaftar */
+.pendaftaran-cta {
+    border-radius: 22px;
+    box-shadow: var(--pol-bayangan);
+}
+
+.btn-pendaftaran {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-pendaftaran:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- 4. kegiatan & writings ---------- */
+.section-header .section-line {
+    border-radius: 4px;
+}
+
+/* tombol kategori writings */
+.category-item {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.category-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--pol-olive);
+    box-shadow: var(--pol-bayangan);
+}
+
+/* kartu kegiatan: teks di atas foto lebih terbaca */
+.event-card,
+.writing-card,
+.result-card {
+    border-radius: 16px;
+}
+
+/* paginasi */
+.pagination {
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+}
+
+.pagination .page-link {
+    color: var(--pol-olive);
+    border-radius: 10px;
+    border: 1px solid var(--pol-krem-tua);
+    margin: 0 2px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--pol-olive);
+    border-color: var(--pol-olive);
+    color: #fff;
+}
+
+.pagination .page-link:hover {
+    background: var(--pol-olive-muda);
+    color: var(--pol-olive-gelap);
+}
+
+/* ---------- 5. contact ---------- */
+/* contact.css dimuat di dalam body (setelah file ini), jadi selectornya diberi awalan .contact-section agar tetap menang */
+.contact-section .contact-detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.contact-section .contact-item {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    min-width: 0;
+    margin: 0;
+    padding: 16px 18px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--pol-krem-tua);
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(28, 21, 15, 0.04);
+}
+
+.contact-section .contact-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--pol-bayangan);
+}
+
+.contact-section .contact-icon {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-section .contact-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+}
+
+.contact-section .contact-text,
+.contact-section .contact-text h3,
+.contact-section .contact-text p {
+    display: block;
+}
+
+.contact-section .contact-text h3 {
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+
+.contact-section .contact-text p {
+    margin: 0;
+    font-size: 14px;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+.contact-section .contact-text a {
+    color: var(--pol-olive);
+    text-decoration: none;
+}
+
+.contact-section .contact-text a:hover {
+    text-decoration: underline;
+}
+
+.contact-section .social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.contact-section .social-card {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    min-width: 0;
+    text-align: left;
+    text-decoration: none;
+}
+
+.contact-section .social-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--pol-bayangan);
+}
+
+.contact-section .social-icon {
+    flex: 0 0 auto;
+}
+
+.contact-section .social-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+}
+
+.contact-section .social-info h4,
+.contact-section .social-info p {
+    text-align: left;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.map-container iframe {
+    width: 100%;
+    border: 0;
+    display: block;
+}
+
+/* ---------- 6. pendaftaran ---------- */
+.file-upload-input {
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.file-upload-input::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pol-olive);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.file-upload-input:hover::file-selector-button {
+    background: var(--pol-olive-gelap);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--pol-olive);
+    box-shadow: 0 0 0 0.2rem rgba(92, 104, 68, 0.18);
+}
+
+.btn-pendaftaran-submit,
+.btn-submit {
+    border-radius: 999px;
+}
+
+/* isi artikel: gambar dan tabel dari editor tidak melebihi kartu */
+.post-content img,
+.page-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.post-content table,
+.page-card table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.post-content iframe,
+.page-card iframe {
+    max-width: 100%;
+}
+
+/* ---------- 7. komentar ---------- */
+.comment-form-wrapper .alert,
+#comments .alert,
+.comments-section .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    line-height: 1.55;
+}
+
+.comment-form-wrapper .alert i,
+#comments .alert i,
+.comments-section .alert i {
+    flex: 0 0 auto;
+    margin-top: 3px;
+}
+
+/* ---------- 8. login / auth ---------- */
+.auth-body a,
+.auth-footer a {
+    color: var(--pol-olive);
+    text-decoration: none;
+}
+
+.auth-body a:hover,
+.auth-footer a:hover {
+    color: var(--pol-olive-gelap);
+    text-decoration: underline;
+}
+
+.auth-body .btn-login-submit {
+    color: #fff;
+    text-decoration: none;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--pol-olive);
+    flex: 0 0 auto;
+}
+
+.auth-body .auth-card .form-control:focus {
+    border-color: var(--pol-olive);
+    box-shadow: 0 0 0 3px rgba(92, 104, 68, 0.18);
+}
+
+/* ---------- 9. footer ---------- */
+.footer h5 {
+    letter-spacing: 0.02em;
+}
+
+.footer .footer-link {
+    display: inline-block;
+    padding: 2px 0;
+}
+
+.social-icon {
+    min-width: 40px;
+    min-height: 40px;
+}
+
+/* ---------- 10. HP kecil (sampai 575px) ---------- */
+@media (max-width: 575.98px) {
+    .about-card h2 {
+        font-size: 24px;
+        line-height: 1.3;
+    }
+
+    .about-card p {
+        font-size: 15px;
+    }
+
+    .section-header h2,
+    .text-center h2 {
+        font-size: 22px;
+    }
+
+    .home-latest-grid {
+        --bs-gutter-x: 0.9rem;
+        --bs-gutter-y: 0.9rem;
+    }
+
+    .home-latest-grid .card-custom h6 {
+        font-size: 13px;
+    }
+
+    .contact-section .contact-detail,
+    .contact-section .social-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-section .contact-item {
+        padding: 14px;
+    }
+
+    .contact-section .contact-text h3 {
+        font-size: 14px;
+    }
+
+    .contact-section .contact-text p {
+        font-size: 13px;
+    }
+
+    .navbar .container > a:first-child img {
+        width: 64px;
+    }
+
+    .urgent-box .col-md-3.text-end {
+        text-align: left !important;
+        margin-top: 12px;
+    }
+
+    /* teks artikel sedikit lebih kecil agar nyaman dibaca di HP */
+    .post-content {
+        font-size: 1rem;
+        line-height: 1.8;
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .btn-cancel,
+    .btn-pendaftaran-submit,
+    .btn-submit {
+        width: 100%;
+    }
+}
