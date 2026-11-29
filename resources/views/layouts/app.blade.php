@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="{{ asset('assets/css/ui-revisi.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/ui-polish.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/ui-lanjutan.css') }}">
 </head>
 
 
@@ -529,6 +530,7 @@
             }
         });
     </script>
+    <script src="{{ asset('assets/js/ui-proses.js') }}"></script> 
 </body>
 
 </html>
