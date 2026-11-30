@@ -58,6 +58,55 @@
     cursor: pointer;
 }
 
+/* Konsistenkan tinggi kartu dan posisi informasi di grid Writings. */
+.writing-grid > [class*="col-"] {
+    display: flex;
+}
+
+.writing-grid .writing-card-link {
+    display: flex;
+    width: 100%;
+    color: inherit;
+}
+
+.writing-grid .writing-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.writing-grid .card-image {
+    flex: 0 0 200px;
+}
+
+.writing-grid .card-image img {
+    display: block;
+}
+
+.writing-grid .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.writing-grid .title {
+    min-height: 2.8em;
+}
+
+.writing-grid .excerpt {
+    min-height: 3.6em;
+}
+
+.writing-grid .meta {
+    gap: 8px;
+    margin-top: auto;
+}
+
+.writing-grid .date,
+.writing-grid .read-more {
+    white-space: nowrap;
+}
+
 /* Responsive pagination */
 @media (max-width: 768px) {
     .pagination .page-item .page-link {

@@ -68,10 +68,10 @@
     </div>
 
     <!-- Writings Grid (8 POSTINGAN TERBARU) -->
-    <div class="row">
+    <div class="row writing-grid">
         @forelse($posts as $post)
         <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <a href="{{ route('writings.show', $post->id_post) }}" class="text-decoration-none">
+            <a href="{{ route('writings.show', $post->id_post) }}" class="writing-card-link text-decoration-none">
                 <div class="writing-card">
                     <div class="card-image">
                         <img src="{{ $post->image_url ?? 'https://picsum.photos/400/300?random=' . $post->id_post }}" alt="{{ $post->title }}">
