@@ -5,11 +5,13 @@ namespace Tests\Unit;
 use App\Models\ActivityLog;
 use Tests\DatabaseTestCase;
 
-class ActivityLogModelTest extends DatabaseTestCase
+class ActivityLogModelTest extends DatabaseTestCase // Membuat class pengujian bernama ActivityLogModelTest yang mewarisi fungsi dari DatabaseTestCase.
 {
-    private function buatLog($aksi, $userId = null)
-    {
-        return ActivityLog::create([
+    // Membuat helper method buatLog()
+    private function buatLog($aksi, $userId = null) // Membuat fungsi bantuan bernama buatLog() yang hanya bisa digunakan di dalam class ini.
+    { // aksi Parameter untuk menentukan jenis aktivitas, misalnya login, create, atau delete.
+    // useid null 	Parameter untuk menentukan ID pengguna. Nilai awalnya null, artinya jika tidak diberikan, log dianggap tidak memiliki pengguna yang terhubung.
+        return ActivityLog::create([ 
             'user_id' => $userId,
             'user_name' => 'Admin FPCI',
             'action' => $aksi,

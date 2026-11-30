@@ -2,7 +2,6 @@
 
 @section('content')
 
-<!-- CAROUSEL -->
 <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
     <div class="carousel-indicators">
         @foreach($carousel as $key => $c)
@@ -22,7 +21,6 @@
     </div>
 </div>
 
-<!-- ABOUT -->
 <div class="about-card">
     <div class="text-center mt-5">
         <h2>{{ $about->title ?? 'About FPCI UNEJ' }}</h2>
@@ -30,7 +28,6 @@
         <a href="/about" class="btn btn-outline-main">Learn More →</a>
     </div>
 </div>
-<!-- LATEST -->
 <div class="container mt-5">
     <div class="section-header">
         <h2 class="text-center">{{ $latestTitle }}</h2>
@@ -44,10 +41,8 @@
                 <div class="card card-custom">
                     <img src="{{ $p->image_url }}" class="card-img-top" alt="{{ $p->title }}">
                     <div class="p-3">
-                        <!-- 🔥 TAMPILKAN PARENT CATEGORY, BUKAN SUB-CATEGORY -->
                         <button type="button" class="btn btn-sm btn-main">
                             @php
-                                // Jika kategori memiliki parent, tampilkan parent-nya
                                 if($p->category && $p->category->parent) {
                                     echo $p->category->parent->category_name;
                                 } else {
@@ -64,8 +59,6 @@
     </div>
 </div>
 
-<!-- URGENT -->
- 
 <div class="container mt-5 ">
     <div class="section-header">
 <h2 class="text-center mt-5">{{ $urgentTitle }}</h2>
@@ -92,7 +85,6 @@
 @endforeach
 </div>
 </div>
-<!-- 🔥 TOMBOL PENDAFTARAN (DI BAWAH URGENT) -->
 <div class="container mt-5 mb-5">
     <div class="pendaftaran-cta">
         <div class="pendaftaran-cta-content">

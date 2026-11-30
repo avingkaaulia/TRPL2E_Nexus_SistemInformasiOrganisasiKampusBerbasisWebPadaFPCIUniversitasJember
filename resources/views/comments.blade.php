@@ -1,17 +1,12 @@
-{{-- resources/views/comments.blade.php --}}
 <div class="comments-section">
     <div class="container">
         <h3 class="comments-title">Comments ({{ $comments->where('status', 'approved')->count() }})</h3>
-        
-        {{-- 🔥🔥🔥 CEK APAKAH KOMENTAR AKTIF 🔥🔥🔥 --}}
         @if(!\App\Models\Setting::isCommentsEnabled())
-            {{-- KALO NONAKTIF: TAMPILKAN PESAN --}}
             <div class="alert alert-warning">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i>
                 <strong>Komentar ditutup!</strong> Admin sedang menonaktifkan fitur komentar untuk sementara waktu.
             </div>
         @else
-            {{-- KALO AKTIF: TAMPILKAN FORM KOMENTAR --}}
             <div class="comment-form-wrapper">
                 @if(session('success'))
                     <div class="alert alert-success">
@@ -59,9 +54,6 @@
                 </form>
             </div>
         @endif
-        {{-- 🔥 AKHIR DARI PENGECEKAN 🔥 --}}
-        
-        {{-- 🔥 PESAN UNTUK KOMENTAR PENDING DARI USER YANG SAMA --}}
         @php
             $userEmail = old('email', request()->get('email'));
             $userPendingComments = $comments->where('email', $userEmail)->where('status', 'pending');
@@ -74,7 +66,6 @@
             </div>
         @endif
         
-        {{-- Daftar Komentar yang sudah disetujui --}}
         <div class="comments-list">
             @forelse($comments->where('status', 'approved') as $comment)
                 <div class="comment-item {{ $comment->is_replied ? 'has-reply' : '' }}">

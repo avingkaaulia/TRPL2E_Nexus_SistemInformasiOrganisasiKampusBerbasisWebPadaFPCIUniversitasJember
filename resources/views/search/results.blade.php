@@ -9,8 +9,6 @@
             <p class="text-muted">Ditemukan {{ $totalResults }} hasil</p>
         </div>
         
-        
-<!-- Search Tabs -->
 <div class="search-tabs">
     <a href="?q={{ urlencode($query) }}&type=all" class="search-tab {{ $type == 'all' ? 'active' : '' }}">
         <i class="bi bi-search"></i> Semua <span class="count">{{ $totalResults }}</span>
@@ -32,7 +30,6 @@
     </a>
 </div>
         
-        <!-- Results -->
         @if($totalResults > 0)
             @foreach($results as $resultType => $items)
                 @if(count($items) > 0)

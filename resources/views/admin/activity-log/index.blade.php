@@ -18,7 +18,6 @@
 </div>
 @endif
 
-{{-- STATISTIK --}}
 <div class="row g-3 activity-stats">
     <div class="col-md-4">
         <div class="activity-stat-card">

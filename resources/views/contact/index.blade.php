@@ -5,7 +5,6 @@
 <link rel="stylesheet" href="{{ asset('assets/css/contact.css') }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<!-- CAROUSEL -->
 <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
     <div class="carousel-indicators">
         @foreach($carousel as $key => $c)
@@ -25,10 +24,8 @@
     </div>
 </div>
 
-<!-- Contact Section -->
 <section class="contact-section">
     <div class="contact-container">
-        <!-- Contact Info -->
         <div class="contact-info">
             <h2>Contact Us</h2>
             <div class="contact-detail">
@@ -63,8 +60,7 @@
                 </div>
             </div>
         </div>
-        
-        <!-- Social Media -->
+    
         <div class="social-section">
             <h2>Follow Us</h2>
             <div class="social-grid">
@@ -132,7 +128,6 @@
     </div>
 </section>
 
-<!-- Map Section -->
 <section class="map-section">
     <div class="map-container">
         <iframe 

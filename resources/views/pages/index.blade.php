@@ -12,14 +12,13 @@
         <div class="section-line"></div>
     </div>
 
-    <!-- Result Info -->
+
     @if($pages->total() > 0)
     <div class="result-info mb-3 text-muted">
         Menampilkan {{ $pages->firstItem() }} - {{ $pages->lastItem() }} dari {{ $pages->total() }} halaman
     </div>
     @endif
 
-    <!-- Pages Grid -->
     <div class="row">
         @forelse($pages as $page)
         <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
@@ -52,7 +51,6 @@
         @endforelse
     </div>
 
-    <!-- Pagination -->
     <div class="pagination-wrapper">
         {{ $pages->links('vendor.pagination.custom') }}
     </div>

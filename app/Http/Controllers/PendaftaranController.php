@@ -30,13 +30,11 @@ class PendaftaranController extends Controller
     
     public function store(Request $request)
     {
-        // 🔥 LOG UNTUK DEBUG
+    
         Log::info('Pendaftaran store method called');
-        
-        // 🔥 VALIDASI DINAMIS BERDASARKAN DATABASE
+    
         $rules = [];
-        
-        // Validasi form fields dari database
+       
         $formFields = FormField::getActiveFields();
         foreach ($formFields as $field) {
             $fieldRules = [];
@@ -72,7 +70,6 @@ class PendaftaranController extends Controller
             $rules[$field->field_name] = $fieldRules;
         }
         
-        // 🔥 VALIDASI BERKAS DENGAN FORMAT YANG BENAR
         $jenisBerkas = JenisBerkas::all();
         foreach ($jenisBerkas as $berkas) {
             $berkasRules = [];
@@ -90,7 +87,6 @@ class PendaftaranController extends Controller
         
         $rules['id_periode'] = 'required|exists:periode_pendaftaran,id_periode';
         
-        // Custom error messages
         $messages = [];
         foreach ($jenisBerkas as $berkas) {
             $maxSizeMB = round($berkas->max_size / 1024, 2);

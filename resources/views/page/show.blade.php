@@ -1,4 +1,3 @@
-{{-- resources/views/page/show.blade.php --}}
 @extends('layouts.app')
 
 @section('title', $page->title . ' - FPCI UNEJ')
@@ -12,7 +11,6 @@
     <div class="row">
         <div class="col-lg-8 mx-auto">
             
-            <!-- Page Header -->
             <div class="post-detail-header">
                 @if($page->category)
                     <div class="post-category">{{ $page->category->category_name ?? 'Page' }}</div>
@@ -27,19 +25,16 @@
                 </div>
             </div>
             
-            <!-- Featured Image -->
             @if($page->featured_image_path)
             <div class="post-featured-image">
                 <img src="{{ $page->image_url }}" class="w-100" alt="{{ $page->title }}">
             </div>
             @endif
             
-            <!-- Page Content -->
             <div class="post-content">
                 {!! $page->content !!}
             </div>
             
-            <!-- Gallery Section -->
             @if($page->gallery && $page->gallery->count() > 0)
             <div class="gallery-section">
                 <h4><i class="bi bi-images me-2"></i> Gallery</h4>
@@ -58,7 +53,6 @@
             </div>
             @endif
             
-            <!-- ← TAMBAHKAN INI: Post dengan kategori sama dengan page -->
             @if(isset($postsInPage) && $postsInPage->count() > 0)
             <div class="page-posts-section mt-5">
                 <h4><i class="bi bi-files me-2"></i> Postingan Terkait</h4>
@@ -90,9 +84,7 @@
                 </div>
             </div>
             @endif
-            <!-- ← END TAMBAHKAN -->
-            
-            <!-- Back Button -->
+        
             <div class="text-center mt-4">
                 <a href="{{ url()->previous() !== url()->current() ? url()->previous() : url('/') }}" class="btn btn-secondary">
                     <i class="bi bi-arrow-left me-2"></i> Kembali

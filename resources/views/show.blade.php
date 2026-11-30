@@ -1,4 +1,3 @@
-{{-- resources/views/show.blade.php --}}
 @extends('layouts.app')
 
 @section('meta_title', $post->meta_title ?: $post->title)
@@ -21,7 +20,6 @@
     <div class="row">
         <div class="col-lg-8 mx-auto">
             
-            <!-- Post Header -->
             <div class="post-detail-header">
                 <div class="post-category">{{ $post->category->category_name ?? 'Uncategorized' }}</div>
                 <h1 class="post-title">{{ $post->title }}</h1>
@@ -32,19 +30,16 @@
                 </div>
             </div>
             
-            <!-- Featured Image -->
             @if($post->featured_image_path)
             <div class="post-featured-image">
                     <img src="{{ $post->image_url }}" class="w-100" alt="{{ $post->title }}">
             </div>
             @endif
-            
-            <!-- Post Content -->
+          
             <div class="post-content">
                 {!! $post->content !!}
             </div>
-            
-            <!-- Gallery Section -->
+         
             @if($post->gallery && $post->gallery->count() > 0)
             <div class="gallery-section">
                 <h4><i class="bi bi-images me-2"></i> Gallery</h4>
@@ -62,8 +57,7 @@
                 </div>
             </div>
             @endif
-            
-            <!-- 🔥 COMMENTS SECTION 🔥 -->
+        
             @include('comments', ['comments' => $comments, 'post' => $post])
             
             <!-- Related Posts -->

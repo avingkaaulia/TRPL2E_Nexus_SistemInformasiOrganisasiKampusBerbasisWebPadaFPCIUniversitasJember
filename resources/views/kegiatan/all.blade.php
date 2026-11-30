@@ -7,23 +7,16 @@
     <div class="section-header">
         <h2>
             @if(request()->routeIs('kegiatan.event.reguler'))
-                📋 Event Reguler
             @elseif(request()->routeIs('kegiatan.event.unggulan'))
-                ⭐ Event Unggulan
             @elseif(request()->routeIs('kegiatan.programs') && request()->route('status') == 'planned')
-                📌 Program Sedang Direncanakan
             @elseif(request()->routeIs('kegiatan.programs') && request()->route('status') == 'ongoing')
-                🚀 Program Sedang Berlangsung
             @elseif(request()->routeIs('kegiatan.programs') && request()->route('status') == 'completed')
-                ✅ Program Selesai
             @else
-                All Events & Programs
             @endif
         </h2>
         <div class="section-line"></div>
     </div>
 
-    <!-- Search & Sorting Form -->
     <div class="row mb-4">
         <div class="col-md-8 mx-auto">
             <form action="{{ url()->current() }}" method="GET" class="d-flex gap-2 flex-wrap justify-content-center">
@@ -41,7 +34,6 @@
         </div>
     </div>
 
-    <!-- Result Info -->
     @if($posts->total() > 0)
     <div class="result-info mb-3 text-muted text-center">
         Menampilkan {{ $posts->firstItem() }} - {{ $posts->lastItem() }} dari {{ $posts->total() }} data

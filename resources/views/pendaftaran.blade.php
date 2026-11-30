@@ -1,4 +1,3 @@
-{{-- resources/views/pendaftaran.blade.php --}}
 @extends('layouts.app')
 
 @section('content')
@@ -39,7 +38,6 @@
             <p>Isi data diri Anda dengan lengkap dan benar</p>
         </div>
 
-        {{-- 🔥 CEK: Harus ada periode aktif DAN config is_open = 1 --}}
         @if($periodeAktif && isset($config) && $config->is_open == 1)
         <div class="pendaftaran-card">
             <div class="pendaftaran-info">
@@ -54,8 +52,7 @@
             <form action="{{ route('pendaftaran.store') }}" method="POST" class="form-pendaftaran" enctype="multipart/form-data" id="formPendaftaran">
                 @csrf
                 <input type="hidden" name="id_periode" value="{{ $periodeAktif->id_periode }}">
-                
-                <!-- FORM FIELD DINAMIS -->
+ 
                 <div class="form-section">
                     <h3>Data Diri</h3>
                     @foreach($formFields as $field)
@@ -74,7 +71,6 @@
                     @endforeach
                 </div>
                 
-                <!-- UPLOAD BERKAS -->
                 <div class="form-section">
                     <h3>Upload Berkas Pendaftaran</h3>
                     <p class="text-muted mb-3">Silahkan upload berkas yang diperlukan</p>
@@ -151,7 +147,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
-// 🔥 VALIDASI NIM REAL-TIME (hanya boleh diawali 240)
 document.addEventListener('DOMContentLoaded', function() {
     const nimInput = document.querySelector('input[name="nim"]');
     if (nimInput) {

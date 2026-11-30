@@ -91,7 +91,6 @@
                 @enderror
             </div>
             
-            <!-- 🔥 GALLERY SECTION -->
             <div class="form-group">
                 <label for="gallery">
                     <i class="bi bi-images"></i> Gallery Images
@@ -145,11 +144,9 @@
     </div>
 </div>
 
-<!-- TinyMCE -->
 <script src="https://cdn.tiny.cloud/1/9vwhsdy8sam8oxtsknl77ddzx28dapdx3bjig8xljsfnbge5/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 
 <script>
-// TinyMCE Configuration
 tinymce.init({
     selector: '#tiny-editor',
     height: 400,
@@ -165,7 +162,6 @@ tinymce.init({
     content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:16px }'
 });
 
-// Preview featured image
 document.getElementById('featured_image')?.addEventListener('change', function(e) {
     const file = e.target.files[0];
     if (file) {
@@ -178,7 +174,6 @@ document.getElementById('featured_image')?.addEventListener('change', function(e
     }
 });
 
-// Gallery Dynamic Add/Remove
 let galleryCount = 1;
 
 function addGalleryItem() {

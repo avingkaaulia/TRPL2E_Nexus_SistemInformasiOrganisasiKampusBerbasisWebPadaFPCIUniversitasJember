@@ -1,5 +1,3 @@
-
-{{-- resources/views/admin/dashboard.blade.php --}}
 @extends('layouts.admin')
 
 @section('title', 'Dashboard - Admin FPCI UNEJ')
@@ -7,7 +5,6 @@
 
 @section('content')
 
-{{-- STATS CARDS: TETAP SEPERTI SEMULA --}}
 <div class="stats-row">
     <a href="{{ route('admin.posts.index') }}" class="stat-card text-decoration-none">
         <div class="stat-info">
@@ -50,11 +47,8 @@
     </a>
 </div>
 
-
-{{-- POSTINGAN TERBARU & KOMENTAR TERBARU --}}
 <div class="dashboard-grid">
 
-    {{-- POSTINGAN TERBARU --}}
     <div class="admin-card dashboard-panel">
         <div class="admin-card-header">
             <h4>
@@ -99,13 +93,10 @@
         </div>
     </div>
 
-
-    {{-- KOMENTAR TERBARU --}}
     <div class="admin-card dashboard-panel">
         <div class="admin-card-header">
             <h4>
                 <i class="bi bi-chat-dots me-2"></i>
-                Komentar Terbaru
             </h4>
             <a href="{{ route('admin.comments.index') }}" class="dashboard-link">
                 Lihat Semua <i class="bi bi-arrow-right"></i>
@@ -137,11 +128,8 @@
 
 </div>
 
-
-{{-- KATEGORI & PENDAFTARAN --}}
 <div class="dashboard-grid">
 
-    {{-- POSTINGAN PER KATEGORI --}}
     <div class="admin-card dashboard-panel">
         <div class="admin-card-header">
             <h4>
@@ -176,7 +164,6 @@
     </div>
 
 
-    {{-- PENDAFTARAN ANGGOTA --}}
     <div class="admin-card dashboard-panel">
         <div class="admin-card-header">
             <h4>
@@ -233,8 +220,6 @@
 
 </div>
 
-
-{{-- STATISTIK USER --}}
 <div class="admin-card dashboard-panel dashboard-user-panel mt-4">
 
     <div class="admin-card-header">

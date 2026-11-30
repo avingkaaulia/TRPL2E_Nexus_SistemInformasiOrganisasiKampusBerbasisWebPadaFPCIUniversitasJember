@@ -1,4 +1,3 @@
-{{-- resources/views/profile/index.blade.php --}}
 @extends('layouts.auth')
 
 @section('title', 'Profil Saya - FPCI UNEJ')
@@ -199,7 +198,6 @@ function togglePassword(fieldId) {
     }
 }
 
-// cegah tombol diklik dua kali saat form sedang dikirim
 document.querySelectorAll('form').forEach(function (form) {
     form.addEventListener('submit', function () {
         const tombol = form.querySelector('button[type="submit"]');
@@ -209,7 +207,6 @@ document.querySelectorAll('form').forEach(function (form) {
         tombol.innerHTML = '<i class="bi bi-hourglass-split"></i> Memproses...';
     });
 });
-// kalau pengguna menekan tombol kembali di browser, tombol dikembalikan seperti semula
 window.addEventListener('pageshow', function () {
     document.querySelectorAll('button[type="submit"][data-teks-asli]').forEach(function (t) {
         t.disabled = false;

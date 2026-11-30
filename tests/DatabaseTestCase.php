@@ -222,6 +222,7 @@ abstract class DatabaseTestCase extends TestCase
         return User::factory()->admin()->create($attr);
     }
 
+    // iniiiii
     protected function buatAnggotaUser(array $attr = [])
     {
         return User::factory()->anggota()->create($attr);
@@ -313,7 +314,6 @@ abstract class DatabaseTestCase extends TestCase
         ], $attr));
     }
 
-    // field form pendaftaran yang aktif: nama, email, nim, no_hp
     protected function isiFormFieldDefault()
     {
         DB::table('form_fields')->insert([

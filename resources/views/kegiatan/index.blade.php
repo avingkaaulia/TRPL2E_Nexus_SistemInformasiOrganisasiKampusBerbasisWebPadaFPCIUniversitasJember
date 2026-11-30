@@ -4,7 +4,6 @@
 @section('content')
 <link rel="stylesheet" href="{{ asset('assets/css/kegiatan.css') }}">
 
-<!-- CAROUSEL -->
 <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
     <div class="carousel-indicators">
         @foreach($carousel as $key => $c)
@@ -24,7 +23,6 @@
     </div>
 </div>
 
-<!-- ==================== EVENT REGULER ==================== -->
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div class="section-header text-start mb-0">
@@ -57,7 +55,6 @@
     </div>
 </div>
 
-<!-- ==================== EVENT UNGGULAN ==================== -->
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div class="section-header text-start mb-0">
@@ -90,7 +87,6 @@
     </div>
 </div>
 
-<!-- ==================== EXTRA EVENT CATEGORIES (DINAMIS DARI ADMIN) ==================== -->
 @foreach($extraEventPosts as $catId => $data)
 <div class="container mt-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
@@ -124,7 +120,6 @@
 </div>
 @endforeach
 
-<!-- ==================== PROGRAM BY STATUS ==================== -->
 <div class="container mt-5 mb-5">
     <div class="section-header">
         <h2>📌 Programs by Status</h2>
@@ -150,7 +145,6 @@
             </div>
         </div>
 
-        <!-- Sedang Berlangsung -->
         <div class="col-md-4">
             <div class="status-card ongoing">
                 <h4><i class="bi bi-play-circle"></i> Sedang Berlangsung</h4>
@@ -168,7 +162,6 @@
             </div>
         </div>
 
-        <!-- Selesai -->
         <div class="col-md-4">
             <div class="status-card completed">
                 <h4><i class="bi bi-check-circle"></i> Selesai</h4>
@@ -188,7 +181,6 @@
     </div>
 </div>
 
-<!-- ==================== EXTRA PROGRAM CATEGORIES (DINAMIS DARI ADMIN) ==================== -->
 @foreach($extraProgramPosts as $catId => $data)
 <div class="container mt-5 mb-3">
     <div class="section-header">

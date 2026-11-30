@@ -37,7 +37,6 @@ class ProfileControllerTest extends DatabaseTestCase
         });
     }
 
-    // ---- update() ----
     // TC-MYPROFILE-001
     public function test_user_update_data_diri_dengan_data_valid()
     {

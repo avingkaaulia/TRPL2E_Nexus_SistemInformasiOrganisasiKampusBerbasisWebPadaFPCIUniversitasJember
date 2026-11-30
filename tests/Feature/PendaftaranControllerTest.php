@@ -25,7 +25,6 @@ class PendaftaranControllerTest extends DatabaseTestCase
         ], $ganti);
     }
 
-    // ---- index() ----
     public function test_melihat_halaman_pendaftaran()
     {
         $response = $this->get('/pendaftaran');
@@ -53,8 +52,6 @@ class PendaftaranControllerTest extends DatabaseTestCase
         $this->assertNull($response->viewData('periodeAktif'));
     }
 
-    // ---- store() ----
-    // TC-REG-001
     public function test_pendaftaran_dengan_data_valid()
     {
         $periode = $this->buatPeriode();

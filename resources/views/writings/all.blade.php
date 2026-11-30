@@ -11,7 +11,6 @@
         <div class="section-line"></div>
     </div>
 
-   <!-- Search & Sorting Form -->
     <div class="row mb-4">
         <div class="col-md-8 mx-auto">
             <form action="{{ url()->current() }}" method="GET" class="d-flex gap-2 flex-wrap justify-content-center">
@@ -29,14 +28,12 @@
         </div>
     </div>
 
-    <!-- Result Info -->
     @if($posts->total() > 0)
     <div class="result-info mb-3 text-muted">
         Menampilkan {{ $posts->firstItem() }} - {{ $posts->lastItem() }} dari {{ $posts->total() }} writings
     </div>
     @endif
 
-    <!-- Writings Grid -->
     <div class="row">
         @forelse($posts as $post)
         <div class="col-lg-4 col-md-6 col-sm-6 mb-4">
@@ -69,7 +66,6 @@
         @endforelse
     </div>
 
-    <!-- Pagination -->
     <div class="pagination-wrapper">
     {{ $posts->appends(request()->query())->links('vendor.pagination.custom') }}
 </div>

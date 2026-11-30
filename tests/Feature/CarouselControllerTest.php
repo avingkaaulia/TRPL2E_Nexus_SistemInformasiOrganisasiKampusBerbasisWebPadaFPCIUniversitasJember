@@ -82,7 +82,6 @@ class CarouselControllerTest extends DatabaseTestCase
         $response->assertStatus(404);
     }
 
-    // ---- store() ----
     // TC-CAROUSEL-001
     public function test_admin_menambah_slide_carousel()
     {

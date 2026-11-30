@@ -4,7 +4,6 @@
 @section('content')
 <link rel="stylesheet" href="{{ asset('assets/css/about.css') }}">
 
-<!-- CAROUSEL -->
 <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
     <div class="carousel-indicators">
         @foreach($carousel as $key => $c)
@@ -24,11 +23,9 @@
     </div>
 </div>
 
-<!-- About Sections Dinamis (KE BAWAH) - TENTANG, SEJARAH, TUJUAN -->
 <section class="about-sections">
     <div class="container">
         <div class="about-container">
-            <!-- Tentang -->
             @if($tentang)
             <div class="about-item">
                 <h2>{{ $tentang->title }}</h2>
@@ -36,7 +33,6 @@
             </div>
             @endif
             
-            <!-- Sejarah -->
             @if($sejarah)
             <div class="about-item">
                 <h2>{{ $sejarah->title }}</h2>
@@ -44,7 +40,6 @@
             </div>
             @endif
             
-            <!-- Tujuan -->
             @if($tujuan)
             <div class="about-item">
                 <h2>{{ $tujuan->title }}</h2>
@@ -55,11 +50,9 @@
     </div>
 </section>
 
-<!-- VISI & MISI - SEJAJAR (2 KOLOM) -->
 <section class="visi-misi-section">
     <div class="container">
         <div class="visi-misi-row">
-            <!-- Visi -->
             @if($visi)
             <div class="visi-box">
                 <h3>{{ $visi->title }}</h3>
@@ -67,7 +60,6 @@
             </div>
             @endif
             
-            <!-- Misi -->
             @if($misi)
             <div class="misi-box">
                 <h3>{{ $misi->title }}</h3>
@@ -78,7 +70,6 @@
     </div>
 </section>
 
-<!-- 🔥 POSTINGAN ABOUT LAINNYA (yang ditambahkan via admin) -->
 @if($otherSections && $otherSections->count() > 0)
 <section class="about-sections">
     <div class="container">
@@ -94,7 +85,6 @@
 </section>
 @endif
 
-<!-- Struktur Organisasi - dengan link Instagram tersembunyi di foto -->
 <section class="struktur-section">
     <div class="container">
         <div class="section-header">
@@ -105,7 +95,6 @@
         <div class="struktur-grid">
             @foreach($anggota as $a)
             <div class="anggota-card">
-                {{-- 🔥 LINK INSTAGRAM TERSEMBUNYI DI FOTO --}}
                 <a href="{{ $a->link ?? '#' }}" 
                    class="anggota-foto-link" 
                    target="_blank" 
@@ -127,7 +116,6 @@
     </div>
 </section>
 
-<!-- Logo Section -->
 <section class="logo-section">
     <div class="container">
         <h2>Our Logo</h2>

@@ -18,7 +18,6 @@ class JenisBerkasTest extends DatabaseTestCase
         ]);
     }
 
-    // ---- berkasPendaftaran() ----
     public function test_jenis_berkas_punya_banyak_berkas_pendaftaran()
     {
         $jenis = $this->buatJenis();
@@ -46,7 +45,6 @@ class JenisBerkasTest extends DatabaseTestCase
         $this->assertCount(0, $ktm->berkasPendaftaran);
     }
 
-    // ---- getMaxSizeReadableAttribute() ----
     public function test_ukuran_di_bawah_1024_ditampilkan_dalam_kb()
     {
         $jenis = $this->buatJenis(500);
