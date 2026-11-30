@@ -19,7 +19,7 @@
         $logo = App\Models\Setting::get('site_logo', 'assets/img/logo.png');
         $favicon = App\Models\Setting::get('site_favicon', 'assets/img/favicon.ico');
     @endphp
-    <link rel="icon" type="image/x-icon" href="{{ asset($favicon) }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset($favicon) }}?v={{ time() }}">
 </head>
 <body>
 

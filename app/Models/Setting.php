@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Setting extends Model
 {
     protected $table = 'settings';
-    protected $primaryKey = 'id_setting';
     
     protected $fillable = [
         'setting_key',
@@ -27,13 +26,25 @@ class Setting extends Model
         return $setting ? $setting->setting_value : $default;
     }
     
-    // Helper untuk menyimpan setting
+        // Helper untuk menyimpan setting
     public static function set($key, $value, $type = 'text')
     {
-        $setting = self::updateOrCreate(
-            ['setting_key' => $key],
-            ['setting_value' => $value, 'setting_type' => $type]
-        );
+        $setting = self::where('setting_key', $key)->first();
+
+        if ($setting) {
+            // Jika data sudah ada, update nilainya
+            $setting->setting_value = $value;
+            // $setting->setting_type = $type; <--- HAPUS / KOMENTARI BARIS INI
+            $setting->save();
+        } else {
+            // Jika belum ada, buat data baru
+            $setting = new self();
+            $setting->setting_key = $key;
+            $setting->setting_value = $value;
+            // $setting->setting_type = $type; <--- HAPUS / KOMENTARI BARIS INI
+            $setting->save();
+        }
+
         return $setting;
     }
      // 🔥 TAMBAH METHOD INI: Cek apakah komentar aktif

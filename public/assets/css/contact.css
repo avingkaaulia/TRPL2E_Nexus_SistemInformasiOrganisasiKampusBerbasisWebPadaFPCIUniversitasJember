@@ -1,870 +1,466 @@
+/* =====================================================================
+   HALAMAN KONTAK (publik)  -  resources/views/contact/index.blade.php
+   Semua aturan diawali .contact-page supaya tidak bentrok dengan
+   style.css (.contact-info untuk hasil pencarian), ui-polish.css,
+   dan tidak ikut mengubah footer / halaman lain.
+   Style halaman admin kontak ada di admin-contact.css.
+   ===================================================================== */
 
-/* ========== HERO SECTION ========== */
-.contact-hero {
-    position: relative;
-    min-height: 400px;
-    background: linear-gradient(135deg, #1C150F 0%, #5C6844 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    overflow: hidden;
+.contact-page {
+    --kt-olive: #5C6844;
+    --kt-olive-gelap: #39422A;
+    --kt-olive-muda: #EEF2E8;
+    --kt-krem: #F5F2E8;
+    --kt-garis: #E8E4D9;
+    --kt-tinta: #1C150F;
+    --kt-abu: #6B665E;
+    --kt-sage: #B9C4A6;
+    --kt-lebar: 1140px;
 }
 
-.contact-hero::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: url('/assets/img/pattern.png') repeat;
-    opacity: 0.1;
+/* ---------- Carousel (khusus halaman kontak) ---------- */
+.contact-page .carousel-item img {
+    height: 420px;
+    object-fit: cover;
+    filter: brightness(78%);
 }
 
-.contact-hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 800px;
-    padding: 0 20px;
+.contact-page .carousel-caption {
+    left: max(20px, calc((100% - var(--kt-lebar)) / 2));
+    right: 20px;
+    bottom: 56px;
+    text-align: left;
+    animation: none;
 }
 
-.contact-hero h1 {
-    font-size: 48px;
-    font-weight: 800;
-    margin-bottom: 20px;
-    animation: fadeInUp 0.8s ease;
+.contact-page .carousel-caption h1 {
+    font-size: clamp(28px, 4.2vw, 46px);
+    line-height: 1.15;
+    margin-bottom: 12px;
 }
 
-.contact-hero p {
-    font-size: 18px;
-    opacity: 0.9;
-    animation: fadeInUp 0.8s ease 0.2s both;
+.contact-page .carousel-caption p {
+    font-size: 16px;
+    max-width: 560px;
+    margin-bottom: 0;
 }
 
-/* ========== CONTACT INFO - DIPERBAIKI ========== */
-.contact-info {
-    flex: 1;
-    background: white;
-    border-radius: 30px;
-    padding: 45px;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+/* ---------- Bagian informasi: dua kolom ---------- */
+.contact-page .contact-section {
+    padding: 64px 20px 40px;
+    background: #F7F5EE;
 }
 
-.contact-info:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 30px 50px rgba(0,0,0,0.12);
+.contact-page .contact-container {
+    max-width: var(--kt-lebar);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 28px;
+    align-items: stretch;
 }
 
-.contact-info h2 {
-    font-size: 36px;
-    font-weight: 800;
-    color: #1C150F;
-    margin-bottom: 35px;
-    position: relative;
-    display: inline-block;
+.contact-page .contact-info,
+.contact-page .social-section {
+    margin: 0;
+    padding: 40px;
+    border-radius: 24px;
+    transform: none;
 }
 
-.contact-info h2:after {
-    content: '';
-    position: absolute;
-    bottom: -12px;
-    left: 0;
-    width: 70px;
-    height: 4px;
-    background: linear-gradient(90deg, #5C6844, #8AA57C);
-    border-radius: 2px;
+.contact-page .contact-info:hover,
+.contact-page .social-section:hover {
+    transform: none;
 }
 
-/* Contact Detail Items */
-.contact-detail {
-    margin-top: 35px;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 30px;
-    padding: 18px 20px;
-    border-radius: 20px;
-    transition: all 0.3s ease;
-    background: #FFFFFF;
-    border: 1px solid #F0EDE5;
-}
-
-.contact-item:hover {
-    background: #F9F8F5;
-    transform: translateX(8px);
-    border-color: #5C6844;
-    box-shadow: 0 5px 15px rgba(92,104,68,0.1);
-}
-
-/* Contact Icon */
-.contact-icon {
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, #5C6844 0%, #7A8B5E 100%);
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
+.contact-page .contact-info h2,
+.contact-page .social-section h2 {
+    display: block;
+    margin: 0 0 28px;
     font-size: 28px;
-    transition: all 0.3s ease;
+    line-height: 1.2;
+    font-weight: 700;
 }
 
-.contact-item:hover .contact-icon {
-    transform: scale(1.05);
+.contact-page .contact-info h2::after,
+.contact-page .social-section h2::after {
+    content: none;
+}
+
+/* ---------- Kolom kiri: kontak (panel gelap) ---------- */
+.contact-page .contact-info {
+    background: var(--kt-olive-gelap);
+    color: #F5F2E8;
+    box-shadow: none;
+}
+
+.contact-page .contact-info h2 {
+    color: #fff;
+}
+
+.contact-page .contact-detail {
+    display: block;
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+}
+
+.contact-page .contact-item {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 18px;
+    margin: 0;
+    padding: 22px 0;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    text-align: left;
+    font-size: inherit;
+}
+
+.contact-page .contact-item:hover {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: none;
+    transform: none;
+}
+
+.contact-page .contact-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.contact-page .contact-icon {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    transform: none;
+}
+
+.contact-page .contact-item:hover .contact-icon {
+    transform: none;
     border-radius: 50%;
 }
 
-.contact-icon i {
-    color: white !important;
-    font-size: 26px;
+.contact-page .contact-icon i {
+    width: auto;
+    font-size: 17px;
+    color: #fff !important;
 }
 
-/* Contact Text */
-.contact-text {
-    flex: 1;
+.contact-page .contact-text {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    text-align: left;
 }
 
-.contact-text h3 {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1C150F;
-    margin-bottom: 8px;
+.contact-page .contact-text h3 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--kt-sage);
 }
 
-.contact-text p {
-    font-size: 14px;
-    color: #555;
-    line-height: 1.6;
+.contact-page .contact-text p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #fff;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.contact-page .contact-text a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 4px;
+}
+
+.contact-page .contact-text a:hover {
+    color: #fff;
+    text-decoration-color: #fff;
+}
+
+/* ---------- Kolom kanan: media sosial (panel terang) ---------- */
+.contact-page .social-section {
+    background: #fff;
+    border: 1px solid var(--kt-garis);
+    box-shadow: 0 6px 22px rgba(28, 21, 15, 0.05);
+}
+
+.contact-page .social-section h2 {
+    color: var(--kt-tinta);
+}
+
+.contact-page .social-grid {
+    display: block;
     margin: 0;
 }
 
-.contact-text a {
-    color: #5C6844;
-    text-decoration: none;
-    transition: color 0.3s ease;
-    font-weight: 500;
-}
-
-.contact-text a:hover {
-    color: #3d482e;
-    text-decoration: underline;
-}
-/* Social Media Section */
-.social-section {
-    flex: 1;
-    background: white;
-    border-radius: 24px;
-    padding: 40px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
-}
-
-.social-section h2 {
-    font-size: 32px;
-    font-weight: 800;
-    color: #1C150F;
-    margin-bottom: 30px;
-    position: relative;
-    display: inline-block;
-}
-
-.social-section h2:after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 60px;
-    height: 3px;
-    background: #5C6844;
-}
-
-.social-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    margin-top: 30px;
-}
-
-.social-card {
+.contact-page .social-card {
     display: flex;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 15px;
-    padding: 20px;
-    background: #F5F2E8;
-    border-radius: 16px;
-    transition: all 0.3s ease;
+    justify-content: flex-start;
+    gap: 16px;
+    min-width: 0;
+    margin: 0 -14px;
+    padding: 14px;
+    background: transparent;
+    border-radius: 14px;
+    box-shadow: none;
+    text-align: left;
     text-decoration: none;
+    transform: none;
 }
 
-.social-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(92,104,68,0.15);
+.contact-page .social-card+.social-card {
+    margin-top: 2px;
 }
 
-.social-icon {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
+.contact-page .social-card:hover {
+    background: var(--kt-krem);
+    box-shadow: none;
+    transform: none;
+}
+
+.contact-page .social-card:focus-visible,
+.contact-page .contact-text a:focus-visible {
+    outline: 3px solid var(--kt-olive);
+    outline-offset: 2px;
+}
+
+.contact-page .contact-text a:focus-visible {
+    outline-color: #fff;
+}
+
+.contact-page .social-icon {
+    flex: 0 0 46px;
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+    margin: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    color: white;
+    background: var(--kt-olive-muda);
+    color: var(--kt-olive);
+    border-radius: 14px;
+    transform: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.social-icon.instagram { background: #E4405F; }
-.social-icon.linkedin { background: #0077B5; }
-.social-icon.tiktok { background: #000000; }
-.social-icon.youtube { background: #FF0000; }
-.social-icon.twitter { background: #1DA1F2; }
-.social-icon.facebook { background: #1877F2; }
-
-.social-info h4 {
-    font-size: 16px;
-    font-weight: 700;
-    color: #1C150F;
-    margin-bottom: 5px;
-}
-
-.social-info p {
-    font-size: 12px;
-    color: #666;
-}
-/* FIX: Icon contact & social agar tidak tertimpa style lain */
-.contact-icon i {
-    color: white !important;
+.contact-page .social-icon i {
     font-size: 20px;
+    color: inherit !important;
 }
 
-.social-icon i {
-    color: white !important;
-    font-size: 22px;
-}
-/* Map Section */
-.map-section {
-    padding: 0 0 80px 0;
-    background: #F8F7F3;
+/* warna merek muncul saat baris disorot */
+.contact-page .social-card:hover .social-icon,
+.contact-page .social-card:focus-visible .social-icon {
+    color: #fff;
+    background: var(--kt-olive);
+    transform: none;
 }
 
-.map-container {
-    max-width: 1200px;
+.contact-page .social-card:hover .social-icon.instagram,
+.contact-page .social-card:focus-visible .social-icon.instagram {
+    background: #E4405F;
+}
+
+.contact-page .social-card:hover .social-icon.linkedin,
+.contact-page .social-card:focus-visible .social-icon.linkedin {
+    background: #0077B5;
+}
+
+.contact-page .social-card:hover .social-icon.tiktok,
+.contact-page .social-card:focus-visible .social-icon.tiktok {
+    background: #000;
+}
+
+.contact-page .social-card:hover .social-icon.youtube,
+.contact-page .social-card:focus-visible .social-icon.youtube {
+    background: #FF0000;
+}
+
+.contact-page .social-card:hover .social-icon.twitter,
+.contact-page .social-card:focus-visible .social-icon.twitter {
+    background: #1DA1F2;
+}
+
+.contact-page .social-card:hover .social-icon.facebook,
+.contact-page .social-card:focus-visible .social-icon.facebook {
+    background: #1877F2;
+}
+
+.contact-page .social-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+}
+
+.contact-page .social-info h4 {
+    margin: 0 0 2px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--kt-tinta);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.contact-page .social-info p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--kt-abu);
+    text-align: left;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* ---------- Peta ---------- */
+.contact-page .map-section {
+    padding: 0 20px 80px;
+    background: #F7F5EE;
+}
+
+.contact-page .map-container {
+    max-width: var(--kt-lebar);
     margin: 0 auto;
+    border: 1px solid var(--kt-garis);
     border-radius: 24px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    box-shadow: 0 6px 22px rgba(28, 21, 15, 0.05);
+    background: var(--kt-krem);
 }
 
-.map-container iframe {
+.contact-page .map-container iframe {
+    display: block;
     width: 100%;
-    height: 400px;
+    height: 420px;
     border: 0;
 }
 
-/* ========== ANIMATIONS ========== */
+/* ---------- Responsif ---------- */
+@media (max-width: 991.98px) {
+    .contact-page .contact-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .contact-page .contact-section {
+        padding-top: 48px;
+    }
+
+    .contact-page .carousel-item img {
+        height: 340px;
+    }
+
+    .contact-page .carousel-caption {
+        bottom: 40px;
+    }
+
+    .contact-page .map-container iframe {
+        height: 360px;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .contact-page .contact-section {
+        padding: 32px 14px 28px;
+    }
+
+    .contact-page .map-section {
+        padding: 0 14px 56px;
+    }
+
+    .contact-page .contact-info,
+    .contact-page .social-section {
+        padding: 26px 20px;
+        border-radius: 20px;
+    }
+
+    .contact-page .contact-info h2,
+    .contact-page .social-section h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .contact-page .contact-item {
+        gap: 14px;
+        padding: 18px 0;
+    }
+
+    .contact-page .contact-text p {
+        font-size: 16px;
+    }
+
+    .contact-page .social-card {
+        margin: 0 -10px;
+        padding: 12px 10px;
+        gap: 14px;
+    }
+
+    .contact-page .carousel-item img {
+        height: 260px;
+    }
+
+    .contact-page .carousel-caption {
+        left: 16px;
+        right: 16px;
+        bottom: 36px;
+    }
+
+    .contact-page .carousel-caption h1 {
+        font-size: 24px;
+        margin-bottom: 8px;
+    }
+
+    .contact-page .carousel-caption p {
+        font-size: 13px;
+    }
+
+    .contact-page .map-container {
+        border-radius: 20px;
+    }
+
+    .contact-page .map-container iframe {
+        height: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-page .social-card,
+    .contact-page .social-icon {
+        transition: none;
+    }
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
-    }
-}
-
-/* ========== RESPONSIVE LENGKAP UNTUK HALAMAN CONTACT ========== */
-
-/* Extra Large (1200px - 1399px) */
-@media (max-width: 1399px) {
-    .contact-info, .social-section {
-        padding: 35px;
-    }
-    
-    .contact-info h2, .social-section h2 {
-        font-size: 32px;
-    }
-    
-    .contact-icon {
-        width: 55px;
-        height: 55px;
-        font-size: 24px;
-    }
-    
-    .contact-icon i {
-        font-size: 24px;
-    }
-    
-    .social-grid {
-        gap: 15px;
-    }
-    
-    .social-card {
-        padding: 15px;
-    }
-    
-    .map-container iframe {
-        height: 380px;
-    }
-}
-
-/* Large (992px - 1199px) */
-@media (max-width: 1199px) {
-    .contact-container {
-        gap: 30px;
-        padding: 0 20px;
-    }
-    
-    .contact-info, .social-section {
-        padding: 30px;
-    }
-    
-    .contact-info h2, .social-section h2 {
-        font-size: 30px;
-        margin-bottom: 25px;
-    }
-    
-    .contact-item {
-        padding: 15px 18px;
-        gap: 15px;
-    }
-    
-    .contact-icon {
-        width: 50px;
-        height: 50px;
-    }
-    
-    .contact-icon i {
-        font-size: 22px;
-    }
-    
-    .contact-text h3 {
-        font-size: 16px;
-    }
-    
-    .contact-text p {
-        font-size: 13px;
-    }
-    
-    .social-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-    
-    .social-card {
-        padding: 15px;
-        gap: 12px;
-    }
-    
-    .social-icon {
-        width: 45px;
-        height: 45px;
-        font-size: 20px;
-    }
-    
-    .social-info h4 {
-        font-size: 14px;
-    }
-    
-    .social-info p {
-        font-size: 11px;
-    }
-    
-    .map-container iframe {
-        height: 350px;
-    }
-}
-
-/* Medium (768px - 991px) */
-@media (max-width: 991px) {
-    .contact-container {
-        flex-direction: column;
-        gap: 25px;
-        padding: 0 20px;
-    }
-    
-    .contact-info, .social-section {
-        padding: 30px;
-        width: 100%;
-    }
-    
-    .contact-info h2, .social-section h2 {
-        font-size: 28px;
-        display: inline-block;
-    }
-    
-    .contact-info h2:after, .social-section h2:after {
-        width: 60px;
-        height: 3px;
-    }
-    
-    .contact-item {
-        padding: 15px;
-        gap: 15px;
-    }
-    
-    .contact-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 15px;
-    }
-    
-    .contact-icon i {
-        font-size: 20px;
-    }
-    
-    .contact-text h3 {
-        font-size: 15px;
-    }
-    
-    .contact-text p {
-        font-size: 13px;
-    }
-    
-    .social-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
-    }
-    
-    .social-card {
-        padding: 15px;
-    }
-    
-    .social-icon {
-        width: 45px;
-        height: 45px;
-        font-size: 20px;
-    }
-    
-    .social-info h4 {
-        font-size: 14px;
-    }
-    
-    .map-container iframe {
-        height: 320px;
-    }
-}
-
-/* Small (576px - 767px) */
-@media (max-width: 767px) {
-    .contact-hero {
-        min-height: 280px;
-    }
-    
-    .contact-hero h1 {
-        font-size: 28px;
-    }
-    
-    .contact-hero p {
-        font-size: 13px;
-    }
-    
-    .contact-section {
-        padding: 40px 0;
-    }
-    
-    .contact-container {
-        gap: 20px;
-        padding: 0 15px;
-    }
-    
-    .contact-info, .social-section {
-        padding: 25px;
-    }
-    
-    .contact-info h2, .social-section h2 {
-        font-size: 24px;
-        margin-bottom: 20px;
-        display: block;
-        text-align: center;
-    }
-    
-    .contact-info h2:after, .social-section h2:after {
-        left: 50%;
-        transform: translateX(-50%);
-        width: 50px;
-    }
-    
-    .contact-item {
-        padding: 12px 15px;
-        gap: 12px;
-        flex-direction: row;
-        text-align: left;
-    }
-    
-    .contact-icon {
-        width: 45px;
-        height: 45px;
-        border-radius: 12px;
-    }
-    
-    .contact-icon i {
-        font-size: 20px;
-    }
-    
-    .contact-text h3 {
-        font-size: 14px;
-    }
-    
-    .contact-text p {
-        font-size: 12px;
-    }
-    
-    .social-section h2 {
-        text-align: center;
-    }
-    
-    .social-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-    
-    .social-card {
-        padding: 12px 15px;
-        gap: 12px;
-        justify-content: center;
-    }
-    
-    .social-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 18px;
-    }
-    
-    .social-info {
-        text-align: left;
-    }
-    
-    .social-info h4 {
-        font-size: 13px;
-    }
-    
-    .social-info p {
-        font-size: 10px;
-    }
-    
-    .map-section {
-        padding: 0 0 50px 0;
-    }
-    
-    .map-container {
-        padding: 0 15px;
-    }
-    
-    .map-container iframe {
-        height: 280px;
-        border-radius: 16px;
-    }
-}
-
-/* Extra Small (320px - 575px) */
-@media (max-width: 575px) {
-    .contact-hero {
-        min-height: 250px;
-    }
-    
-    .contact-hero h1 {
-        font-size: 24px;
-    }
-    
-    .contact-hero p {
-        font-size: 12px;
-    }
-    
-    .contact-section {
-        padding: 30px 0;
-    }
-    
-    .contact-container {
-        gap: 15px;
-        padding: 0 12px;
-    }
-    
-    .contact-info, .social-section {
-        padding: 20px;
-    }
-    
-    .contact-info h2, .social-section h2 {
-        font-size: 22px;
-        margin-bottom: 18px;
-    }
-    
-    .contact-info h2:after, .social-section h2:after {
-        width: 40px;
-        height: 2px;
-    }
-    
-    .contact-item {
-        padding: 10px 12px;
-        gap: 10px;
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-    }
-    
-    .contact-icon {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-    }
-    
-    .contact-icon i {
-        font-size: 18px;
-    }
-    
-    .contact-text {
-        text-align: center;
-        flex: auto;
-    }
-    
-    .contact-text h3 {
-        font-size: 13px;
-    }
-    
-    .contact-text p {
-        font-size: 11px;
-        word-break: break-all;
-    }
-    
-    .social-grid {
-        gap: 10px;
-    }
-    
-    .social-card {
-        padding: 10px 12px;
-        gap: 10px;
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-    }
-    
-    .social-icon {
-        width: 38px;
-        height: 38px;
-        font-size: 16px;
-    }
-    
-    .social-info {
-        text-align: center;
-        flex: auto;
-    }
-    
-    .social-info h4 {
-        font-size: 12px;
-    }
-    
-    .social-info p {
-        font-size: 9px;
-        word-break: break-all;
-    }
-    
-    .map-container iframe {
-        height: 220px;
-        border-radius: 12px;
-    }
-}
-
-/* Landscape mode untuk mobile */
-@media (max-width: 767px) and (orientation: landscape) {
-    .contact-hero {
-        min-height: 200px;
-    }
-    
-    .contact-hero h1 {
-        font-size: 28px;
-    }
-    
-    .contact-container {
-        gap: 20px;
-    }
-    
-    .contact-item {
-        flex-direction: row;
-        text-align: left;
-    }
-    
-    .contact-text {
-        text-align: left;
-    }
-    
-    .social-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    
-    .social-card {
-        flex-direction: row;
-        text-align: left;
-    }
-    
-    .map-container iframe {
-        height: 250px;
-    }
-}
-
-/* Tablet landscape (768px - 1024px) */
-@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
-    .contact-container {
-        flex-direction: row;
-        gap: 30px;
-    }
-    
-    .contact-info, .social-section {
-        padding: 30px;
-    }
-    
-    .social-grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .map-container iframe {
-        height: 350px;
-    }
-}
-
-/* High DPI Screens (Retina) */
-@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
-    .contact-icon {
-        image-rendering: -webkit-optimize-contrast;
-    }
-}
-
-/* Touch device optimization */
-@media (hover: none) and (pointer: coarse) {
-    .contact-item:active,
-    .social-card:active {
-        transform: scale(0.98);
-    }
-    
-    .contact-icon,
-    .social-icon {
-        min-width: 44px;
-        min-height: 44px;
-    }
-    
-    .btn-preview-contact,
-    .btn-edit-contact {
-        min-height: 44px;
-    }
-}
-
-/* Loading state */
-.contact-loading {
-    text-align: center;
-    padding: 40px;
-}
-
-.contact-loading .spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid #f3f3f3;
-    border-top: 3px solid #5C6844;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin: 0 auto 15px;
-}
-
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-@media (max-width: 575px) {
-    .contact-loading .spinner {
-        width: 30px;
-        height: 30px;
-    }
-}
-
-/* Smooth transition untuk responsive */
-.contact-info,
-.social-section,
-.contact-item,
-.social-card,
-.map-container iframe {
-    transition: all 0.3s ease;
-}
-
-
-/* PREVIEW HALAMAN KONTAK */
-
-.contact-preview-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 22px;
-    background: #f7f8f6;
-    border: 1px solid #edf0e9;
-    border-radius: 14px;
-    margin-top: 20px;
-}
-
-.contact-preview-info {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-
-.contact-preview-icon {
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #eef2e8;
-    color: #5c6844;
-    border-radius: 11px;
-    font-size: 20px;
-    flex-shrink: 0;
-}
-
-.contact-preview-info h5 {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 0 0 5px;
-    color: #293326;
-}
-
-.contact-preview-info p {
-    font-size: 12px;
-    color: #899184;
-    margin: 0;
-}
-
-.btn-contact-preview {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    padding: 12px 18px;
-    background: #5c6844;
-    color: white;
-    border-radius: 9px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: .2s ease;
-}
-
-.btn-contact-preview:hover {
-    background: #465236;
-    color: white;
-    transform: translateY(-2px);
-}
-
-@media (max-width: 576px) {
-    .contact-preview-box {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .btn-contact-preview {
-        width: 100%;
     }
 }
