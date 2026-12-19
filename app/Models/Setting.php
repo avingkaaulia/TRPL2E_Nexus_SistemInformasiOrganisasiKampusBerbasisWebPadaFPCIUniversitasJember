@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Setting extends Model
 {
     protected $table = 'settings';
+    protected $primaryKey = 'id_setting';
     
     protected $fillable = [
         'setting_key',
@@ -34,14 +35,14 @@ class Setting extends Model
         if ($setting) {
             // Jika data sudah ada, update nilainya
             $setting->setting_value = $value;
-            // $setting->setting_type = $type; <--- HAPUS / KOMENTARI BARIS INI
+            $setting->setting_type = $type;
             $setting->save();
         } else {
             // Jika belum ada, buat data baru
             $setting = new self();
             $setting->setting_key = $key;
             $setting->setting_value = $value;
-            // $setting->setting_type = $type; <--- HAPUS / KOMENTARI BARIS INI
+            $setting->setting_type = $type;
             $setting->save();
         }
 

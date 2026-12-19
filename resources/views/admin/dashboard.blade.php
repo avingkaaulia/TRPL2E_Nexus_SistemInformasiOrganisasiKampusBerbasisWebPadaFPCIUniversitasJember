@@ -97,6 +97,7 @@
         <div class="admin-card-header">
             <h4>
                 <i class="bi bi-chat-dots me-2"></i>
+    Komentar Terbaru
             </h4>
             <a href="{{ route('admin.comments.index') }}" class="dashboard-link">
                 Lihat Semua <i class="bi bi-arrow-right"></i>

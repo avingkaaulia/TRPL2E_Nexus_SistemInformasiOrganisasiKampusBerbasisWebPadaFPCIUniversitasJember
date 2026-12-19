@@ -144,8 +144,7 @@
     </div>
 </div>
 
-<script src="https://cdn.tiny.cloud/1/9vwhsdy8sam8oxtsknl77ddzx28dapdx3bjig8xljsfnbge5/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
-
+<script src="{{ asset('vendor/tinymce/tinymce.min.js') }}" referrerpolicy="origin"></script>
 <script>
 tinymce.init({
     selector: '#tiny-editor',
